@@ -1,0 +1,43 @@
+.studio{background:var(--coal);color:var(--chalk);display:grid;grid-template-columns:40% 1fr;gap:7vw;padding:7vw 5%;border-top:1px solid #383636}
+.studio h2{font:400 clamp(2rem,5.6vw,7rem)/1.2 var(--poster);text-transform:uppercase}
+.studio details{border-bottom:1px solid #565352;padding:1.4rem 0}
+.studio summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:1rem;font-size:clamp(1.18rem,2vw,2.25rem);font-weight:600}
+.studio summary::-webkit-details-marker{display:none}
+.studio summary:after{content:'+';color:var(--flame);font:2rem monospace}
+.studio details[open] summary:after{content:'−'}
+.studio b{display:block;color:var(--flame);margin-top:1rem;font:500 .93rem/1.8 var(--font-mono)}
+.studio details p{color:#d6d1cd;margin-top:.7rem;line-height:1.75;max-width:54ch}
+.studio summary:focus-visible,.exposure input:focus-visible{outline:2px solid var(--flame)}
+.exposure{position:relative;margin-top:2rem;max-width:490px}
+.exposure img{width:100%;filter:grayscale(1)}
+.exposure div{position:absolute;inset:0 0 44px;background:url(/images/profile-light.png) left center/cover no-repeat;border-right:1px solid white;pointer-events:none}
+.exposure label{display:flex;align-items:center;height:44px;gap:1rem}
+.exposure input{flex:1;min-width:0;accent-color:var(--flame);cursor:ew-resize}
+#contact>div{transform:none;max-width:52rem}
+.brief{text-align:start;margin:2rem auto 0;border-block:1px solid #afa9a6;padding:1.5rem 0}
+.brief strong{font-family:var(--font-mono)}
+.brief label{display:block;margin-block:1rem;font-weight:600}
+.brief :is(input,select,textarea){display:block;width:100%;font:inherit;font-size:1rem;font-weight:400;border:1px solid #817974;background:white;padding:.75rem;margin-top:.45rem}
+.brief>div{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1rem;direction:ltr}
+.brief :is(button,a){padding:.75rem 1rem;cursor:pointer;border:1px solid;font-weight:600}
+.brief :is(button,a):last-child{background:var(--flame);margin-left:auto}
+.brief :is(button,a):hover{background:var(--coal);color:white}
+@media(max-width:700px){
+.studio{grid-template-columns:100%;padding:3.8rem 5%}
+.poster-name .mobile-role{max-width:55vw;line-height:1.4}
+#contact>div{padding:1.2rem}
+#contact a{overflow-wrap:anywhere;max-width:100%}
+}
+@media(prefers-reduced-motion:no-preference){
+.studio details[open] :is(b,p){animation:rise .32s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.poster-hero{animation:poster-in .65s cubic-bezier(.2,.7,.3,1)}
+@keyframes poster-in{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+}
+@media(max-width:700px){
+ .poster-hero .poster-face{width:94%;right:-14%}
+ html[lang=fa] .poster-name .mobile-role{text-align:left;max-width:58vw}
+}
+@media(prefers-reduced-motion:no-preference){
+ .poster-bottom .action{transition:translate .22s ease-out,background .2s}
+}

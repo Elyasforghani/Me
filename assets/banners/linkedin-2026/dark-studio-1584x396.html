@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>LinkedIn Banner — Dark Studio (1584×396)</title>
+  <style>
+    @font-face {
+      font-family: 'Syne Variable';
+      src: url('../../../node_modules/@fontsource-variable/syne/files/syne-latin-wght-normal.woff2') format('woff2');
+      font-weight: 400 800;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'JetBrains Mono Variable';
+      src: url('../../../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2') format('woff2');
+      font-weight: 400 700;
+      font-display: swap;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1584px;
+      height: 396px;
+      overflow: hidden;
+      background: #0e0e0e;
+    }
+    .canvas {
+      position: relative;
+      width: 1584px;
+      height: 396px;
+      background-color: #0e0e0e;
+      background-image: radial-gradient(circle at 82% 35%, rgba(255, 91, 0, 0.38) 0%, rgba(14, 14, 14, 0.98) 58%);
+      color: #ffffff;
+      font-family: 'Syne Variable', system-ui, sans-serif;
+      overflow: hidden;
+    }
+    .safe {
+      position: absolute;
+      left: 340px;
+      right: 56px;
+      top: 46px;
+      bottom: 46px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'JetBrains Mono Variable', monospace;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: rgba(255, 255, 255, 0.78);
+    }
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #ff5b00;
+    }
+    .mark {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+    .mid {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 40px;
+    }
+    .headline {
+      font-size: 56px;
+      font-weight: 800;
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+    .rule {
+      width: 72px;
+      height: 3px;
+      background: #ff5b00;
+      margin-bottom: 16px;
+    }
+    .role {
+      font-family: 'JetBrains Mono Variable', monospace;
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.84);
+      letter-spacing: 0.02em;
+    }
+    .bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .tags {
+      display: flex;
+      gap: 10px;
+    }
+    .tag {
+      padding: 8px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.05);
+      font-family: 'JetBrains Mono Variable', monospace;
+      font-size: 13px;
+      color: #ffffff;
+    }
+    .cta {
+      height: 46px;
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background: #ffffff;
+      color: #0e0e0e;
+      padding: 0 6px 0 18px;
+      font-family: 'JetBrains Mono Variable', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .cta-sq {
+      width: 34px;
+      height: 34px;
+      background: #ff5b00;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="safe">
+      <div class="top-row">
+        <div class="eyebrow">
+          <span class="dot"></span>
+          <span>AVAILABLE FOR SELECT PROJECTS</span>
+        </div>
+        <div class="mark">Elyas&reg;</div>
+      </div>
+
+      <div class="mid">
+        <div>
+          <div class="rule"></div>
+          <h1 class="headline">ELYAS FORGHANI</h1>
+        </div>
+        <p class="role">Full-Stack Developer &amp; AI Specialist</p>
+      </div>
+
+      <div class="bottom">
+        <div class="tags">
+          <span class="tag">Websites</span>
+          <span class="tag">E-Commerce</span>
+          <span class="tag">AI Web Apps</span>
+        </div>
+
+        <div class="cta">
+          <span>elyasforghani.com</span>
+          <span class="cta-sq">&#8599;</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

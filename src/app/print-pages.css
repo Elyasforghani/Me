@@ -1,0 +1,134 @@
+.print{background:var(--coal);color:var(--chalk)}
+.print main :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.print main :where(h1,h2,.turn-page>span,.skill-print strong,.case-process dt,.lost-scene strong){font:400 clamp(2rem,4.7vw,7rem)/1.07 var(--poster);letter-spacing:-.02em;text-transform:uppercase}
+.print main h1{font-size:clamp(3rem,9vw,11rem);overflow-wrap:anywhere}
+.print main p,.print dd{font-size:clamp(1rem,1.26vw,1.35rem);line-height:1.6;max-width:52ch;unicode-bidi:plaintext}
+.print main small{font:500 .85rem/1.5 var(--font-mono);text-transform:uppercase}
+.print main :where(button){cursor:pointer;min-height:44px}
+.bio-print,.case-poster,.archive-head,.turn-page{background:var(--flame);color:var(--coal)}
+.bio-print,.case-poster,.skill-print{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}
+.bio-print>div,.case-poster,.skill-print,.case-notes,.project-prints,.project-index,.screens,.turn-page{padding:6vw 5%}
+.bio-print>div{padding-inline:10% 3%}
+.bio-print h1,.case-poster h1{margin:1.5rem 0}
+.print-actions,.view-switch{display:flex;flex-wrap:wrap;gap:.55rem}
+.print-actions{margin-top:2rem}
+.print-actions a,.view-switch button,.print .open-viewer,.lost-scene a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.65rem 1rem;border:1px solid var(--coal);font-weight:700;font-size:.95rem;background:none;color:var(--coal)}
+.print-actions a:first-child,.view-switch button[aria-pressed=true],.print .open-viewer,.lost-scene a{background:var(--coal);color:var(--chalk)}
+.print-actions a:hover,.view-switch button:hover,.print .open-viewer:hover,.lost-scene a:hover{background:var(--chalk);color:var(--coal)}
+.portrait-print{position:relative;align-self:stretch;overflow:hidden;min-height:48vw;background:var(--flame)}
+.portrait-print img{object-fit:cover;object-position:top}
+.portrait-print img:first-child{mask-image:linear-gradient(90deg,transparent,#000 6%)}
+.portrait-print .original{clip-path:circle(0% at var(--px,50%) var(--py,50%))}
+.portrait-print[aria-pressed=true] .original{clip-path:circle(150% at var(--px,50%) var(--py,50%))}
+.portrait-print span{position:absolute;bottom:5%;right:8%;background:var(--chalk);color:var(--coal);padding:.7rem 1rem;font-weight:700}
+.skill-print{gap:7vw;align-items:start}
+.skill-print h2{margin-bottom:2.5rem}
+.skill-print button{width:100%;display:flex;align-items:center;gap:1rem;text-align:left;padding:1.35rem .5rem;border-top:1px solid #ffffff44;font-size:clamp(1rem,1.7vw,2rem)}
+.skill-print button span{margin-left:auto}
+.skill-print button[aria-pressed=true],.skill-print strong,.case-notes small,.print-label small{color:var(--flame)}
+.skill-print img{width:100%;aspect-ratio:1.85;object-fit:cover;object-position:top;margin-bottom:1.4rem}
+.print main .skill-print strong{font-size:clamp(1.7rem,2.7vw,3rem)}
+.skill-print figcaption,.tech-line{margin:1.2rem 0;font: .94rem/1.7 var(--font-mono)}
+.archive-head{display:flex;align-items:end;justify-content:space-between;gap:2rem;flex-wrap:wrap;padding:6vw 5% 4vw}
+.archive-head sup{font:500 1rem var(--font-mono);vertical-align:top;top:.4em;margin-left:.5rem}
+.project-prints{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5vw 3vw}
+.project-print{display:block;position:relative;min-width:0}
+.print-cover{position:relative;aspect-ratio:1.88;overflow:hidden;background:#151515}
+.print-cover img{object-fit:cover;object-position:top;transform-origin:var(--px,50%) var(--py,50%)}
+.unreleased img{filter:blur(20px);scale:1.15}
+.unreleased strong{position:absolute;inset:0;display:grid;place-items:center;font-size:1.4rem;color:white}
+.print-label{display:flex;align-items:center;gap:1.2rem;margin:1.4rem 0 .7rem}
+.print main .print-label h2{font-size:clamp(1.6rem,2.6vw,4rem)}
+.print-label span{margin-left:auto;font-size:1.8rem}
+.print main .project-print p{color:#c8c3c0;font-size:1rem}
+.project-index .project-print{border-top:1px solid #ffffff44;display:flex;gap:1.6rem;align-items:center;padding:1rem 0}
+.project-index .print-label{flex:1;margin:0}
+.project-index .print-cover{width:18%}
+.project-print:is(:hover,:focus-visible) .print-label{color:var(--flame)}
+.case-poster{grid-template-columns:minmax(0, .9fr) minmax(0,1.1fr);gap:4vw}
+.print main .case-poster h1{font-size:clamp(2.4rem,5.9vw,9rem)}
+.archive-back{display:inline-block;padding-block:.75rem;font-weight:600}
+.case-art .print-cover{aspect-ratio:1.83;box-shadow:8px 8px 0 #070707}
+.case-art .case-viewer{margin:1.75rem 0 0}
+.case-notes h2{margin:1rem 0 3rem}
+.print .case-process{gap:0}
+.print .case-process>div{background:transparent;border:1px solid #ffffff35;border-radius:0;padding:2vw}
+.print main .case-process dt{font-size:clamp(1.45rem,2.2vw,3rem);color:var(--flame)}
+.print .case-process dd{color:var(--chalk)}
+.tech-line{display:flex;gap:1rem 3rem;flex-wrap:wrap;margin:2.5rem 0 0}
+.tech-line strong{color:var(--flame)}
+.screens{background:var(--chalk);color:var(--coal)}
+.screen-window{overflow:hidden;margin-top:1.6rem}
+.screen-window img{width:100%;height:auto;transform-origin:var(--px,50%) var(--py,50%)}
+.turn-page{display:flex;align-items:center;gap:3vw}
+.turn-page small{margin-right:auto;flex-shrink:0}
+.turn-page b{font-size:4vw}
+.print .case-viewer dialog[open]{display:flex;flex-direction:column;background:var(--coal);color:var(--chalk);border:0;border-radius:0;width:100vw;max-width:none;height:100dvh;max-height:none;overflow:auto}
+html:has(.case-viewer dialog[open]){overflow:hidden}
+.print .case-frame{flex:1;border:0;border-radius:0;background:#101010;min-height:160px}
+.print :is(.viewer-bar,.viewer-steps) button{background:var(--coal);color:var(--chalk);border-color:#ffffff60;min-width:44px}
+.print .viewer-bar button[aria-pressed=true],.print .viewer-steps button:hover{background:var(--flame);color:var(--coal)}
+.print main .zoom-frame{cursor:zoom-in}
+.zoom-frame span{position:absolute;bottom:10px;right:10px;font-size:1.7rem;width:44px;background:var(--flame);color:var(--coal)}
+.zoom-frame img{transform-origin:var(--px,50%) 50%}
+.print main .zoom-frame[aria-pressed=true]{cursor:zoom-out}
+.zoom-frame[aria-pressed=true] img{transform:scale(2)}
+.live-frame iframe{margin:auto;display:block}
+.print .case-viewer dialog a{align-self:center;padding:.85rem}
+.lost-scene,.lost-contact{text-align:center;background:var(--flame);color:var(--coal);padding:3rem 5%}
+.lost-scene{min-height:78svh}
+.print main.lost-scene strong{display:block;font-size:clamp(9rem,28vw,28rem);text-shadow:var(--dx,6px) var(--dy,5px) var(--chalk)}
+.print main.lost-scene h1{font-size:clamp(2rem,5vw,5rem);margin:1rem 0 2rem}
+.lost-scene a{margin:.4rem}
+html[lang=fa] .print main :is(h1,h2,.case-process dt,.turn-page>span,.skill-print strong){font-family:'Vazirmatn Variable',sans-serif;font-weight:900;line-height:1.38;letter-spacing:0}
+html[lang=fa] .print main :is(h1,h2,p,dd,small){unicode-bidi:plaintext}
+@media(min-width:901px) and (hover:hover) and (prefers-reduced-motion:no-preference){
+ .project-index .print-cover{position:absolute;pointer-events:none;z-index:2;left:clamp(60%,var(--px,70%),82%);top:var(--py,50%);width:29%;translate:-50% -50%;transform:rotate(-5deg) scale(.8);opacity:0}
+ .project-index .project-print:is(:hover,:focus-visible) .print-cover{opacity:1;transform:rotate(3deg)}
+ .project-index .project-print{padding:2rem 0}
+ .project-index .print-label h2{font-size:4vw}
+}
+@media(prefers-reduced-motion:no-preference){
+ .print-cover,.print-cover img,.screen-window img,.skill-print button,.turn-page span,.portrait-print .original,.zoom-frame img{transition:transform .35s ease-out,opacity .28s,clip-path .3s}
+ .skill-print img,.screen-window img,.print main h1{animation:posterRise .45s both}
+ .skill-print button[aria-pressed=true]{transform:translateX(.6rem)}
+ @media(hover:hover){
+  .portrait-print[aria-pressed=false]:hover .original{clip-path:circle(22% at var(--px,50%) var(--py,50%))}
+  .print-cover:not(.unreleased):hover img,.screen-window:hover img{transform:scale(1.15)}
+  .turn-page:hover span{transform:translate(var(--dx),var(--dy))}
+  .print .case-process>div:hover{background:var(--flame)}
+  .print main .case-process>div:hover :is(dt,dd){color:var(--coal)}
+ }
+}
+@media(max-width:760px){
+ .bio-print,.case-poster,.skill-print,.project-prints,.print .case-process{grid-template-columns:minmax(0,1fr)}
+ .bio-print>div,.case-poster,.skill-print,.archive-head,.case-notes,.project-prints,.project-index,.screens,.turn-page{padding:2.7rem 5%}
+ .print main h1{font-size:13vw}
+ .print main .case-poster h1{font-size:10vw}
+ .portrait-print{min-height:92vw}
+ .skill-print,.case-poster,.project-prints{gap:2.5rem}
+ .skill-print button{padding:1rem .25rem}
+ .print-label,.project-index .project-print{gap:.65rem}
+ .project-index .print-label small{display:none}
+ .project-index .print-cover{width:26%}
+ .project-index .unreleased strong{font-size:.65rem}
+ .print main .project-index h2{font-size:1.25rem}
+ .print .case-process>div{padding:1.4rem}
+ .turn-page{flex-wrap:wrap}
+ .turn-page small{width:100%}
+ .turn-page b{font-size:1.8rem}
+ .print main .turn-page span{max-width:80%;font-size:1.8rem}
+ .print .viewer-bar{gap:4px;justify-content:space-between}
+ .print .viewer-bar button{padding:.35rem .45rem}
+ .print .case-viewer dialog[open]{padding:.6rem}
+ .print-actions a,.view-switch button{font-size:.86rem;padding:.65rem .75rem}
+}
+.print .zoom-frame[aria-pressed=true]{touch-action:pan-y}
+@media(min-aspect-ratio:1/1){
+  .print .zoom-frame img{transform-origin:var(--px,50%) var(--py,50%)}
+}
+@media(max-width:760px){
+  .print .bio-print h1{font-size:18vw}
+  .print main .archive-head h1{font-size:11.5vw}
+  .print .portrait-print{min-height:96vw}
+}

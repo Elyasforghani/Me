@@ -1,77 +1,72 @@
 import '@fontsource-variable/syne';
-import '@fontsource-variable/space-grotesk';
-import '@fontsource-variable/cinzel';
 import '@fontsource-variable/plus-jakarta-sans';
 import '@fontsource-variable/jetbrains-mono';
-import '@fontsource/monsieur-la-doulaise';
-import "./globals.css";
-import ScrollSmooth from './components/ScrollSmooth';
-import SmartCursor from './components/SmartCursor';
-import FilmGrain from './components/FilmGrain';
-import CommandPalette from './components/CommandPalette';
-import ScrollProgressBar from './components/ScrollProgressBar';
-import DevTerminal from './components/DevTerminal';
-import KonamiEasterEgg from './components/KonamiEasterEgg';
-import PageTransitionProvider from './components/PageTransitionProvider';
+import '@fontsource-variable/vazirmatn';
+import '@fontsource/anton/latin-400.css';
+import './globals.css';
+import './poster.css';
+import { LanguageProvider } from './context/LanguageContext';
 
-
+const title = 'Elyas Forghani — Full-stack Developer & AI Specialist';
+const description =
+  'Hire Elyas Forghani for full-stack development, bilingual websites, online stores and AI integrations.';
 
 export const metadata = {
   metadataBase: new URL('https://elyasforghani.com'),
-  title: {
-    default: 'Elyas Forghani — Front-End & Creative Developer',
-    template: '%s — Elyas Forghani',
-  },
-  description:
-    'Portfolio of Elyas Forghani — front-end and creative developer. Next.js, TypeScript, Three.js and GSAP. Chemical engineer turned web developer. Client work, open-source projects and 3D experiments.',
-  keywords: [
-    'Elyas Forghani',
-    'Full-Stack Engineer',
-    'Chemical Engineering',
-    'Three.js',
-    'WebGL',
-    'Next.js',
-    'GSAP',
-    'Tailwind CSS',
-    'Creative Development',
-  ],
+  title: { default: title, template: '%s — Elyas Forghani' },
+  description,
   authors: [{ name: 'Elyas Forghani' }],
   openGraph: {
     type: 'website',
-    siteName: 'Elyas Forghani — Spatial Realm',
-    title: 'Elyas Forghani — Front-End & Creative Developer',
-    description:
-      'Front-end & creative development with Next.js, TypeScript, Three.js and GSAP. Chemical engineer turned web developer.',
+    siteName: 'Elyas Forghani',
+    title,
+    description,
+    images: ['/share/elyas.jpg'],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Elyas Forghani — Spatial Full-Stack Architect',
-    description: 'Front-end & creative development with Next.js, Three.js and GSAP.',
+    title,
+    description,
+    images: ['/share/elyas.jpg'],
   },
 };
 
 export const viewport = {
-  themeColor: '#14213d',
-  colorScheme: 'dark',
+  themeColor: '#ff5b00',
+  colorScheme: 'light',
 };
 
 export default function RootLayout({ children }) {
-
   return (
-    <html lang="en" className={` antialiased`}>
-    <meta name="google-site-verification" content="UnzduDZIxVXtkHdLWoKWQmY82j7DClnclXBS0LKZohw" />
-      <body className="bg-[#14213d] text-[#f4ede0] selection:bg-[#f4ede0] selection:text-[#14213d] font-sans">
-        <ScrollProgressBar />
-        <FilmGrain />
-        <SmartCursor />
-        <CommandPalette />
-        <DevTerminal />
-        <KonamiEasterEgg />
-        <ScrollSmooth>
-          <PageTransitionProvider>
-            {children}
-          </PageTransitionProvider>
-        </ScrollSmooth>
+    <html lang="en" dir="ltr" className="antialiased">
+      <head>
+        <meta
+          name="google-site-verification"
+          content="UnzduDZIxVXtkHdLWoKWQmY82j7DClnclXBS0LKZohw"
+        />
+      </head>
+      <body className="bg-[#fafafa] text-[#111111] selection:bg-[#ff5b00] selection:text-white font-sans antialiased">
+        <LanguageProvider>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                '@context': 'https://schema.org',
+                '@type': 'Person',
+                name: 'Elyas Forghani',
+                alternateName: 'الیاس فرقانی',
+                jobTitle: 'Full-stack Developer & AI Specialist',
+                url: 'https://elyasforghani.com',
+                image: 'https://elyasforghani.com/images/Elyas.webp',
+                sameAs: [
+                  'https://github.com/Elyasforghani',
+                  'https://www.linkedin.com/in/elyas-forghani-b4746b263/',
+                ],
+              }),
+            }}
+          />
+          {children}
+        </LanguageProvider>
       </body>
     </html>
   );

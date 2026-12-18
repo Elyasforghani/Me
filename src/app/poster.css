@@ -1,0 +1,237 @@
+/* ============================================================================
+   Portfoliob + Editorial Magazine Spread Design System
+   ============================================================================ */
+
+:root {
+  --accent: #ff5b00;
+  --ink: #111111;
+  --muted: #767676;
+  --paper: #fafafa;
+  --card: #ffffff;
+  --line: #e5e5e3;
+  --dark: #0e0e0e;
+}
+
+.poster-home {
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 100dvh;
+}
+
+/* Continuous 4x3 architectural grid overlay for the #ff5b00 hero */
+.hero-grid-overlay {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 25% 33.3333%;
+}
+
+/* One-shot hero portrait entrance (translateY only so opacity can never get stuck at 0) */
+@keyframes heroPortraitRise {
+  from {
+    transform: translateY(28px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.hero-portrait-enter {
+  animation: heroPortraitRise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-portrait-enter {
+    animation: none;
+  }
+}
+
+/* Two-tone editorial display heading */
+.editorial-h2 {
+  font-family: 'Syne Variable', 'Plus Jakarta Sans Variable', 'Vazirmatn Variable', sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.98;
+  color: var(--ink);
+  text-transform: uppercase;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.editorial-h2 span {
+  color: #9a9a98;
+}
+
+/* Rectangular bordered button with solid #ee5014 arrow square */
+.btn-accent {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.375rem 0.375rem 0.375rem 1rem;
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-accent:hover {
+  border-color: var(--ink);
+}
+
+.btn-accent-sq {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  background: var(--accent);
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+/* Crosshair corner marks on hero featured card */
+.crosshair-card {
+  position: relative;
+}
+
+.crosshair-card::before,
+.crosshair-card::after {
+  content: '+';
+  position: absolute;
+  font-family: 'JetBrains Mono Variable', monospace;
+  font-size: 12px;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.85);
+  pointer-events: none;
+}
+
+.crosshair-card::before {
+  top: -14px;
+  left: -10px;
+}
+
+.crosshair-card::after {
+  bottom: -14px;
+  right: -10px;
+}
+
+/* Compact 4-step Brief Form (.brief) inside Contact white card */
+.brief {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.brief strong {
+  font-family: 'JetBrains Mono Variable', 'Vazirmatn Variable', monospace;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.brief label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.brief input,
+.brief select,
+.brief textarea {
+  width: 100%;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid #d4d4d2;
+  background: #f6f6f4;
+  color: var(--ink);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  border-radius: 0;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.brief select {
+  height: 42px !important;
+  max-height: 42px;
+  min-height: 42px;
+  padding: 0 0.75rem;
+  line-height: 42px;
+  box-sizing: border-box;
+}
+
+.brief input:focus,
+.brief select:focus,
+.brief textarea:focus {
+  outline: none;
+  border-color: var(--ink);
+  background: #ffffff;
+}
+
+.brief > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.brief button {
+  flex: 1;
+  min-height: 44px;
+  padding: 0.625rem 1rem;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.brief button[type='button'] {
+  background: #ffffff;
+  color: var(--ink);
+}
+
+.brief button:hover:not(:disabled) {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.brief output {
+  font-size: 0.75rem;
+  color: var(--accent);
+  min-height: 1rem;
+}
+
+/* Targeted Persian typography without flipping global dir="ltr" */
+html[lang='fa'] .fa-text,
+html[lang='fa'] [dir='rtl'] {
+  font-family: 'Vazirmatn Variable', system-ui, sans-serif;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  font-style: normal;
+}
+
+/* FAQ details styling */
+.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item[open] summary .faq-plus {
+  transform: rotate(45deg);
+}

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>LinkedIn Banner — Bold Editorial (1584×396)</title>
+  <style>
+    @font-face {
+      font-family: 'Syne Variable';
+      src: url('../../../node_modules/@fontsource-variable/syne/files/syne-latin-wght-normal.woff2') format('woff2');
+      font-weight: 400 800;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'JetBrains Mono Variable';
+      src: url('../../../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2') format('woff2');
+      font-weight: 400 700;
+      font-display: swap;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1584px;
+      height: 396px;
+      overflow: hidden;
+      background: #ff5b00;
+    }
+    .canvas {
+      position: relative;
+      width: 1584px;
+      height: 396px;
+      background-color: #ff5b00;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+      background-size: 25% 33.3333%;
+      color: #ffffff;
+      font-family: 'Syne Variable', system-ui, sans-serif;
+      overflow: hidden;
+    }
+    .ghost {
+      position: absolute;
+      left: 310px;
+      top: -28px;
+      font-size: 210px;
+      font-weight: 800;
+      line-height: 0.85;
+      letter-spacing: -0.05em;
+      color: rgba(255, 255, 255, 0.1);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .portrait {
+      position: absolute;
+      right: 18px;
+      bottom: 0;
+      height: 392px;
+      width: auto;
+      object-fit: contain;
+      object-position: bottom;
+      pointer-events: none;
+    }
+    .content {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      padding: 46px 430px 44px 360px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .eyebrow {
+      font-family: 'JetBrains Mono Variable', monospace;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #111111;
+      background: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px;
+      width: fit-content;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ff5b00;
+    }
+    .headline {
+      font-size: 58px;
+      font-weight: 800;
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      color: #ffffff;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.08);
+    }
+    .sub {
+      font-family: 'JetBrains Mono Variable', monospace;
+      font-size: 16px;
+      font-weight: 500;
+      color: #111111;
+      background: rgba(255, 255, 255, 0.92);
+      padding: 6px 12px;
+      width: fit-content;
+      letter-spacing: 0.02em;
+    }
+    .cta {
+      position: absolute;
+      right: 420px;
+      bottom: 44px;
+      z-index: 3;
+      height: 46px;
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background: #0e0e0e;
+      color: #ffffff;
+      padding: 0 6px 0 18px;
+      font-family: 'JetBrains Mono Variable', monospace;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    }
+    .cta-sq {
+      width: 34px;
+      height: 34px;
+      background: #ff5b00;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="ghost">ELYAS</div>
+    <img class="portrait" src="../../../public/images/elyas-studio.png" alt="Elyas Forghani" />
+
+    <div class="content">
+      <div class="eyebrow">
+        <span class="dot"></span>
+        <span>FULL-STACK &amp; AI DEVELOPER</span>
+      </div>
+
+      <div>
+        <h1 class="headline">ELYAS<br />FORGHANI</h1>
+      </div>
+
+      <p class="sub">Next.js &middot; Bilingual Websites &middot; Online Stores</p>
+    </div>
+
+    <div class="cta">
+      <span>elyasforghani.com</span>
+      <span class="cta-sq">&#8599;</span>
+    </div>
+  </div>
+</body>
+</html>

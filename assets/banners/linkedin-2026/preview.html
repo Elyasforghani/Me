@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>LinkedIn Banner Options — Elyas Forghani (1584×396)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f3f2ef;
+      color: #111111;
+      padding: 36px 24px 64px;
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px solid #deddd9;
+      padding-bottom: 20px;
+    }
+    h1 { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
+    p { font-size: 14px; color: #555555; margin-top: 4px; }
+    button {
+      padding: 10px 16px;
+      background: #111111;
+      color: #ffffff;
+      border: 0;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .option {
+      background: #ffffff;
+      border: 1px solid #deddd9;
+      padding: 20px;
+    }
+    .option-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 14px;
+    }
+    .option-head h2 { font-size: 16px; font-weight: 700; }
+    .option-head span { font-size: 12px; font-family: monospace; color: #666666; }
+    .frame-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 1;
+      overflow: hidden;
+      border: 1px solid #e5e5e3;
+    }
+    .frame-wrap img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+    .avatar-guide {
+      display: none;
+      position: absolute;
+      left: 2.3%;
+      bottom: 0;
+      width: 14.5%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      border: 3px dashed #111111;
+      background: rgba(255, 255, 255, 0.72);
+      transform: translateY(25%);
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #111111;
+      text-align: center;
+      pointer-events: none;
+    }
+    body.show-safe .avatar-guide { display: flex; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>LinkedIn Personal Banners (1584 &times; 396)</h1>
+        <p>Three complementary art directions matching your portfolio brand.</p>
+      </div>
+      <button type="button" onclick="document.body.classList.toggle('show-safe')">
+        Toggle LinkedIn Avatar Safe-Zone Overlay
+      </button>
+    </header>
+
+    <section class="option">
+      <div class="option-head">
+        <h2>01 / Bold Editorial (Matches Hero)</h2>
+        <span>bold-editorial-1584x396.png</span>
+      </div>
+      <div class="frame-wrap">
+        <img src="./bold-editorial-1584x396.png" alt="Bold Editorial LinkedIn Banner" />
+        <div class="avatar-guide">LinkedIn<br />Avatar</div>
+      </div>
+    </section>
+
+    <section class="option">
+      <div class="option-head">
+        <h2>02 / Minimalist Light (Matches Projects &amp; Services)</h2>
+        <span>minimalist-light-1584x396.png</span>
+      </div>
+      <div class="frame-wrap">
+        <img src="./minimalist-light-1584x396.png" alt="Minimalist Light LinkedIn Banner" />
+        <div class="avatar-guide">LinkedIn<br />Avatar</div>
+      </div>
+    </section>
+
+    <section class="option">
+      <div class="option-head">
+        <h2>03 / Dark Studio (Matches Process &amp; Contact)</h2>
+        <span>dark-studio-1584x396.png</span>
+      </div>
+      <div class="frame-wrap">
+        <img src="./dark-studio-1584x396.png" alt="Dark Studio LinkedIn Banner" />
+        <div class="avatar-guide">LinkedIn<br />Avatar</div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

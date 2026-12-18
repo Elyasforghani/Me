@@ -159,9 +159,9 @@ export default function ContactCTA() {
       </div>
 
       <div className="js-cta-content max-w-5xl mx-auto px-6 text-center flex flex-col items-center">
-        <h2 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-black font-syne uppercase tracking-tight leading-[1.02] max-w-full break-normal">
+        <h2 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black font-syne uppercase tracking-tight leading-[1.08] max-w-full break-words">
           <span className="inline-block ">Have something</span>
-          <span className="block font-serif italic font-normal text-3xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl text-[#f4ede0] my-2 leading-tight">
+          <span className="block font-serif italic font-normal text-3xl sm:text-5xl md:text-6xl lg:text-7xl text-[#f4ede0] my-2 leading-tight">
             worth building?
           </span>
           <span className="inline-block ">Let&apos;s talk about it.</span>

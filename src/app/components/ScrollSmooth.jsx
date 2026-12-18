@@ -58,15 +58,8 @@ export default function ScrollSmooth({ children }) {
     }
   }, [prefersReducedMotion])
 
-  // Reset scroll position to top whenever navigating between routes
   useEffect(() => {
-    const lenis = window.__lenis
-    if (lenis && !prefersReducedMotion) {
-      lenis.scrollTo(0, { immediate: true, force: true })
-    } else {
-      window.scrollTo(0, 0)
-    }
-    // Refresh ScrollTrigger pins & triggers for the new page
+    // Next handles anchors and history. Refresh only the animation geometry.
     const t = setTimeout(() => ScrollTrigger.refresh(), 150)
     return () => clearTimeout(t)
   }, [pathname, prefersReducedMotion])

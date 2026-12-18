@@ -1,0 +1,286 @@
+.portfolio {
+  --paper: #fff2d9;
+  --sea: #38ded2;
+  --night: #030b0d;
+  background: var(--night);
+  color: var(--paper);
+}
+.portfolio .site-header {
+  position: relative;
+  padding: .55rem 4%;
+  color: var(--paper);
+  border-bottom: 1px solid #fff2d943;
+  background: var(--night);
+  font: 1.12rem Georgia, serif;
+}
+.portfolio .site-brand { font: 1.45rem "Cinzel Variable",serif; letter-spacing:.32em }
+.portfolio .site-brand span { display:none }
+.portfolio .site-nav { background:var(--night); font-size:inherit; font-weight:400 }
+.portfolio .site-nav a:hover,.portfolio .site-actions button:hover {color:var(--sea)}
+.portfolio .site-actions button:first-child {font-family:'Vazirmatn Variable',sans-serif}
+.atelier { background:#020809; overflow:hidden }
+.scene {position:relative; height:41vw; isolation:isolate}
+.scene > img { object-fit:cover; object-position:center top; z-index:-2 }
+.scene:before,.scene:after {content:'';position:absolute;inset:0;pointer-events:none;z-index:-1}
+.scene:before {background:linear-gradient(transparent 32%,#02080955 60%,#020809)}
+.scene:after,.pair figure:after {
+  background:radial-gradient(circle at var(--light-x) var(--light-y),#78f6ef30,transparent 35%);
+  opacity:0; transition:opacity .4s;
+}
+.scene-title { position:absolute; inset:42% 0 auto; text-align:center }
+.scene-title h1,.portfolio .scene-title p {text-align:center!important}
+.scene-title h1 {font:italic 500 9.2vw/.98 'Times New Roman',serif;letter-spacing:-.055em;text-shadow:0 4px 26px #000}
+.scene-title p {font:clamp(.77rem,1.25vw,1.4rem) Georgia,serif;letter-spacing:.54em;text-transform:uppercase;margin:1.5vw 0 2vw}
+.scene-title a {display:inline-flex;align-items:center;gap:1rem;background:var(--sea);color:var(--night);padding:.7rem 1.55rem;font:clamp(1.1rem,1.6vw,1.65rem) Georgia,serif;transition:background .25s}
+.scene-title a:hover {background:var(--paper)}
+.premieres {position:relative;margin-top:-2vw;padding:0 5% 6vw;background:linear-gradient(transparent 45%,#0a2829aa,transparent)}
+.premieres h2 {display:flex;align-items:center;gap:2rem;font:italic clamp(2rem,3vw,4rem) Georgia,serif}
+.premieres h2:after {content:'';height:1px;background:#fff2d943;flex:1}
+.pair {display:grid;grid-template-columns:1fr 1fr;gap:4vw;margin-top:2.2vw}
+.pair a {perspective:1050px;min-width:0}
+.pair figure {position:relative;transform:rotateY(10deg) rotateZ(2deg);transition:transform .45s ease-out}
+.pair a+a figure {transform:rotateY(-10deg) rotateZ(-2deg)}
+.pair figure:after {content:'';position:absolute;inset:0;pointer-events:none}
+.pair img {width:100%;border:1px solid #83dcda88;box-shadow:0 18px 40px -23px #2bc2be}
+.pair figcaption {display:flex;justify-content:space-between;padding-top:1rem;font:1.4rem Georgia,serif}
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+  .scene:hover:after,.pair a:hover figure:after {opacity:1}
+  .pair a:hover figure {transform:translateY(-6px) rotateX(var(--pitch,0deg)) rotateY(var(--yaw,0deg))}
+}
+.portfolio .profile-band,.portfolio .portfolio-skills,.portfolio .work-page,.portfolio .simple-page,.portfolio .closing {
+  background:var(--night);color:var(--paper);border-color:#fff2d936;
+}
+.portfolio .work-page,.portfolio .simple-page {padding-top:6vw}
+.portfolio .simple-page {min-height:auto}
+.portfolio .profile-band {align-items:center}
+.portfolio #about img {width:85%;max-height:28rem;object-fit:cover;object-position:center 22%;border:1px solid #fff2d956}
+.portfolio :is(.profile-band h2,.work-page h1,.simple-page h1,.portfolio-skills h2,#works-index h2) {
+  font:italic 400 clamp(2.4rem,5vw,6rem)/1.12 Georgia,serif;letter-spacing:-.035em;text-transform:none
+}
+.portfolio :is(.profile-band p,.work-card p,.portfolio-skills p,.project-stack li,.detail-gallery figcaption) {color:#c4d1cb}
+.portfolio :is(.profile-band a,.portfolio-skills a,.detail-links a,.closing a) {color:var(--sea)}
+.portfolio .contact-band {background:linear-gradient(90deg,#030b0df5,#030b0dab),url('/images/hero-aqua.webp') center/cover}
+.portfolio .contact-band a {font-size:clamp(1.1rem,2.6vw,3rem);font-family:Georgia,serif}
+.portfolio .notes summary {font:1.5rem/1.4 Georgia,serif}
+.notes details {border-color:#fff2d94a}
+.notes details[open] summary,.notes summary:hover {color:var(--sea)}
+.portfolio .footer-wordmark {font-family:'Cinzel Variable',serif;text-align:center}
+.portfolio #works-index h2 + p,.gallery-list>div:first-child>span,.gallery-motion .sticky>div:nth-child(2)>span {display:none}
+.portfolio #works-index h2 {font-size:clamp(2rem,3.5vw,4rem)}
+html[lang=fa] .portfolio :is(h1,h2,h3,.scene-title p,.scene-title a,.notes summary) {font-family:'Vazirmatn Variable',sans-serif;font-style:normal;line-height:1.5;letter-spacing:0}
+@media(max-width:767px) {
+  .portfolio .site-nav {top:100%}
+  .scene {height:clamp(360px,85vw,520px)}
+  .scene > img {height:65%!important;object-position:55% top}
+  .scene:before {background:linear-gradient(transparent 25%,#020809 65%)}
+  .scene-title {top:48%}
+  .scene-title h1 {font-size:12vw}
+  .scene-title p {margin:1rem 0;letter-spacing:.32em}
+  .premieres {margin-top:0;padding-bottom:3rem}
+  .pair {grid-template-columns:1fr;gap:1.8rem;margin-top:1.5rem}
+  .pair a figure,.pair a+a figure {transform:none}
+  .portfolio #about img {max-height:19rem;width:100%}
+  .portfolio .work-page {padding-top:3rem}
+}
+
+html[lang=fa] .portfolio .scene-title h1 {line-height:1.12}
+.scene {min-height:380px}
+.notes .journal-shot {width:100%;height:auto;margin:1.5rem 0}
+@media (prefers-reduced-motion:no-preference) {
+  .notes details[open] .journal-shot {animation:unfold .5s ease-out}
+  @keyframes unfold {from {clip-path:inset(0 0 90%)} to {clip-path:inset(0)}}
+}
+.profile-band button,.profile-band summary {cursor:pointer;min-height:44px}
+.portrait-study {position:relative;width:90%;margin:0 auto;isolation:isolate}
+.portrait-study:before {content:'';position:absolute;inset:4% -4% -3% 5%;border:1px solid #38ded266;transform:rotate(3deg);z-index:-1}
+.portfolio #about .portrait-study img {width:100%;filter:saturate(.7)}
+.portfolio .skill-exhibit {background:radial-gradient(ellipse at 78% 45%,#103a3c,transparent 55%),var(--night);grid-template-columns:1fr 1.25fr}
+.skill-exhibit h2 {margin-bottom:1.5rem}
+.skill-exhibit button {width:100%;display:grid;grid-template-columns:2rem 1fr auto;align-items:center;text-align:left;font:clamp(1.1rem,1.9vw,2rem)/1.45 Georgia,serif;border-top:1px solid #fff2d936;padding:.95rem 0}
+.skill-exhibit small {font: .75rem monospace;color:var(--sea)}
+.skill-exhibit button[aria-pressed=true],.profile-band summary:hover,.profile-band details[open] summary {color:var(--sea)}
+.skill-exhibit button[aria-pressed=false] span:last-child {visibility:hidden}
+.skill-exhibit figure {min-width:0;perspective:1000px}
+.skill-exhibit figure a {display:block;position:relative;text-decoration:none;font:1.45rem Georgia,serif;padding:0}
+.skill-exhibit figure img {width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top;margin-bottom:1.3rem;border:1px solid #fff2d949}
+.skill-exhibit figcaption {margin-top:.5rem;line-height:1.65;color:#c4d1cb;min-height:3.3em}
+.profile-band summary {display:flex;align-items:center;justify-content:space-between;gap:1rem;font:1.45rem/1.45 Georgia,serif;list-style:none}
+.profile-band summary::-webkit-details-marker {display:none}
+.profile-band summary:after {content:'+';color:var(--sea)}
+.profile-band details[open] summary:after {content:'−'}
+#education details {padding:1rem 0;border-bottom:1px solid #fff2d949}
+.portfolio .client-work {background:linear-gradient(115deg,#0a3031,#030b0d 75%)}
+.roles {display:flex;flex-wrap:wrap;gap:.5rem;margin:1.5rem 0 .6rem}
+.roles button,.copy-address {border:1px solid #63b2ad;padding:.5rem .85rem}
+.roles button[aria-pressed=true],.copy-address:hover,.gallery-mobile-controls button:hover {color:var(--night);background:var(--sea)}
+.copy-address {display:block;margin-top:.7rem}
+.comparison {position:relative;aspect-ratio:2.16;margin-block:1.5rem;--split:50%}
+.comparison img {object-fit:cover}
+.comparison img:nth-child(2) {clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+.comparison:after {content:'';position:absolute;inset:0 auto 0 var(--split);width:2px;background:var(--sea);pointer-events:none}
+.comparison span {position:absolute;top:50%;left:var(--split);transform:translate(-50%,-50%);background:var(--sea);color:var(--night);padding:.35rem .65rem;z-index:1;pointer-events:none}
+.comparison input {position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.comparison:focus-within {outline:2px solid var(--sea);outline-offset:5px}
+.portfolio .closing .footer-wordmark {max-width:none;font-size:21vw;color:var(--paper);line-height:1;margin-top:.2em}
+.portfolio .closing .footer-wordmark:hover {color:var(--sea)}
+.portfolio .gallery-mobile-track p {font-size:.94rem;line-height:1.65;display:block}
+.portfolio .gallery-mobile-track {align-items:stretch}
+.portfolio .simple-page p,.portfolio .work-page>p {color:#c4d1cb}
+html[lang=fa] .portfolio .profile-band :is(summary,button,a) {font-family:'Vazirmatn Variable',sans-serif;line-height:1.65}
+html[lang=fa] .portfolio .closing .footer-wordmark {height:1.25em;line-height:1.5}
+@media(max-width:767px){
+  .portfolio .skill-exhibit {grid-template-columns:minmax(0,1fr)}
+  .portrait-study {margin-bottom:1.5rem}
+  .profile-band summary,.portfolio .notes summary {font-size:1.2rem}
+  .portfolio .gallery-mobile-track {grid-auto-columns:91%}
+}
+@media(prefers-reduced-motion:no-preference){
+  .skill-exhibit figure img,.comparison {animation:unfold .48s ease-out}
+  .portrait-study img,.skill-exhibit figure img,.footer-wordmark,.skill-exhibit button {transition:transform .45s,color .32s}
+  .skill-exhibit button[aria-pressed=true] {transform:translateX(.45rem)}
+  @media(hover:hover){
+    .portrait-study:hover img,.skill-exhibit figure:hover img {transform:perspective(950px) rotateX(var(--pitch,0deg)) rotateY(var(--yaw,0deg))}
+    .portfolio .contact-band:hover {background-image:radial-gradient(circle at var(--light-x) var(--light-y),#03131788,#030b0de8 65%),url('/images/hero-aqua.webp')}
+  }
+}
+.portfolio .work-card {perspective:1000px}
+.portfolio .work-image {transition:transform .4s}
+.portfolio .next-case {display:flex;align-items:center;gap:1rem;margin-top:4rem;padding-block:2rem;border-top:1px solid #fff2d946;font:italic clamp(1.4rem,3vw,3.5rem) Georgia,serif}
+.next-case span {font:1rem/1.5 'Vazirmatn Variable',sans-serif;color:var(--sea);margin-right:auto}
+.portfolio .next-case:hover {color:var(--sea)}
+.portfolio .work-page h1,.portfolio .work-title h2,.next-case bdi {overflow-wrap:anywhere}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .work-card:hover .work-image {transform:rotateX(var(--pitch,0deg)) rotateY(var(--yaw,0deg))}
+}
+@media(max-width:767px){
+  .portfolio .next-case {display:block}
+  .next-case span {display:block;margin-bottom:.5rem}
+  .portfolio .detail-page .hero-project-demo {padding:1rem}
+  .portfolio .work-page h1 {font-size:clamp(2.25rem,9vw,3.5rem)}
+}
+.scene-right {position:absolute;inset:0;z-index:-2;clip-path:inset(0 0 0 50%)}
+.scene-right img {object-fit:cover;object-position:center top}
+.scene > img {clip-path:inset(0 50% 0 0)}
+.portrait-study:after {content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--light-x,50%) var(--light-y,25%),#8ceee933,transparent 45%);mix-blend-mode:screen}
+.tech-mark {position:absolute;right:3%;top:0;width:clamp(4rem,8vw,8rem);color:var(--sea);background:var(--night);padding:.8rem;transform:translateY(-35%) rotate(5deg);z-index:2;pointer-events:none}
+.portfolio .skill-exhibit figure {position:relative}
+.portfolio .skill-exhibit figcaption {min-height:auto}
+.portfolio .skill-exhibit figure p {min-height:5.3em;margin-bottom:0}
+.portfolio #education {background:linear-gradient(120deg,#103a3c,transparent 62%)}
+#education .client-work {background:none}
+#education h2 {max-width:12ch}
+#education summary {font-size:clamp(1.2rem,2vw,2rem)}
+.portfolio .wave-studio {grid-template-columns:minmax(0,2fr) minmax(0,3fr);background:radial-gradient(ellipse at 75% 50%,#103a3c,transparent 60%)}
+.wave-sheet {display:block;width:100%;touch-action:pan-y;cursor:crosshair!important}
+.wave-sheet svg {width:100%;overflow:hidden}
+.wave-studio label {display:grid;grid-template-columns:5rem 1fr 3ch;gap:.7rem;align-items:center;min-height:44px}
+.wave-studio input {width:100%;min-width:0;accent-color:var(--sea);cursor:ew-resize}
+.wave-studio output {color:var(--sea);font-variant-numeric:tabular-nums}
+.wave-studio div button,.viewer-bar button,.viewer-steps button,.open-viewer {min-height:44px;padding:.55rem 1rem;border:1px solid #38ded266;cursor:pointer}
+.wave-studio div button {margin:1.2rem .7rem 0 0}
+.wave-studio div button:hover,.wave-studio div button[aria-pressed=true],.viewer-bar button[aria-pressed=true],.open-viewer:hover,.viewer-steps button:hover {background:var(--sea);color:var(--night)}
+.case-viewer {margin:1.75rem 0}
+.open-viewer,.viewer-bar,.viewer-steps {display:flex;align-items:center;gap:.7rem}
+.case-viewer dialog {background:var(--night);color:var(--paper);width:100vw;height:100dvh;max-width:none;max-height:none;padding:1.25rem;overflow:auto}
+.case-viewer dialog[open] {display:flex;flex-direction:column;gap:1rem}
+html:has(.case-viewer dialog[open]) {overflow:hidden}
+.viewer-bar button:last-child {margin-left:auto}
+.viewer-steps {justify-content:center}
+.case-frame {position:relative;flex:1;min-height:180px;overflow:hidden}
+.case-frame img {object-fit:contain}
+.case-viewer dialog a {align-self:center;color:var(--sea);padding:.6rem}
+.live-frame iframe {display:block;border:0;background:white;margin:auto;transform-origin:top left}
+.portfolio #contact {
+  min-height:clamp(25rem,43vw,44rem);
+  background:linear-gradient(90deg,#02080999,#020809ee 44%,#020809cd),url('/images/atelier.webp') center/cover;
+  position:relative;isolation:isolate
+}
+.portfolio #contact:after {content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at var(--light-x,58%) var(--light-y,60%),#38ded219,transparent 42%)}
+.portfolio #contact h2 {text-shadow:0 2px 18px #000}
+@media(max-width:767px){
+  .scene-right {height:65%}
+  .scene-right img {object-position:55% top}
+  .portfolio .skill-exhibit figure {margin-top:2rem}
+  .portfolio .wave-studio {grid-template-columns:minmax(0,1fr)}
+  .wave-sheet {grid-row:1}
+  .case-viewer dialog {padding:.6rem}
+  .viewer-bar {gap:.25rem}
+  .viewer-bar button {padding:.5rem;font-size:.9rem}
+  .portfolio #contact {padding-top:42vw;background:linear-gradient(transparent,#030b0d 46%),url('/images/atelier.webp') center top/100% auto no-repeat}
+}
+@media(prefers-reduced-motion:no-preference){
+  .scene {overflow:hidden}
+  .scene > img {animation:enter-left 1.1s cubic-bezier(.22,.7,.24,1)}
+  .scene-right {animation:enter-right 1.25s cubic-bezier(.22,.7,.24,1)}
+  .scene-title h1,.scene-title p,.scene-title a,.case-frame img,.detail-page h1 {animation:enter-copy .72s ease-out both}
+  .scene-title h1 {animation-delay:.16s}
+  .scene-title p {animation-delay:.28s}
+  .scene-title a {animation-delay:.38s}
+  .tech-mark {transition:transform .5s}
+  .skill-exhibit figure:hover .tech-mark {transform:translateY(-40%) rotate(-5deg)}
+  @keyframes enter-left {from {transform:translateX(-4%);opacity:0}}
+  @keyframes enter-right {from {transform:translateX(5%);opacity:0}}
+  @keyframes enter-copy {from {opacity:0;transform:translateY(16px)}}
+}
+html:has(.folio-menu[open]) {overflow:hidden}
+.folio-menu {background:radial-gradient(ellipse at 80% 50%,#103a3c,#030b0d 65%);color:var(--paper);width:100%;height:100dvh;max-height:none;max-width:none;padding:5rem 7%;overflow:auto}
+.folio-menu[open] {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6vw}
+.folio-menu button {width:46px;height:46px;cursor:pointer;font-size:1.5rem;display:grid;place-items:center}
+.folio-menu .dismiss {position:absolute;top:1.1rem;right:4%}
+.folio-menu nav a {display:flex;gap:1rem;align-items:center;font:italic clamp(2rem,5vw,5rem)/1.3 Georgia,serif}
+.folio-menu nav small {font: .8rem monospace;color:var(--sea)}
+.menu-preview img {width:100%;aspect-ratio:2;object-fit:cover;object-position:top;margin-bottom:1rem}
+.menu-preview a {font:1.45rem/1.5 Georgia,serif;display:block;overflow:hidden}
+.menu-preview div {display:flex;gap:.85rem;align-items:center;margin-top:1rem}
+.menu-preview button {border:1px solid #38ded266}
+.folio-menu :is(a,button):hover,.folio-menu :is(a,button):focus-visible {color:var(--sea)}
+.portfolio-home {position:relative}
+.portfolio .site-actions .inspect-mode {font-family:monospace;font-size:1rem;color:var(--sea)}
+.portfolio .site-actions .inspect-mode[aria-pressed=true] {color:var(--night);background:var(--sea)}
+.build-note {padding:1rem 7%;font: .95rem/1.8 'JetBrains Mono Variable',monospace;background:#103a3c;color:var(--sea)}
+.build-note:before {content:'// ';opacity:.75}
+.resume-link {margin-right:1.6rem}
+.lost-scene {text-align:center;padding:15vh 5%;min-height:80svh;background:linear-gradient(#030b0d66,#030b0dee),url('/images/atelier.webp') center/cover}
+.lost-scene strong {font:italic 20vw/1 Georgia,serif}
+.lost-scene h1 {text-align:center!important;font-size:2rem;margin-bottom:1rem}
+.lost-scene a,.lost-contact a {display:inline-block;color:var(--sea);padding:1rem}
+.lost-contact {text-align:center}
+.portfolio .site-actions button {flex-shrink:0}
+html[lang=fa] .portfolio .folio-menu nav a {font-style:normal;line-height:1.55}
+@media(max-width:767px) {
+  .folio-menu[open] {grid-template-columns:1fr;align-content:start;gap:1.5rem;padding-top:3.8rem}
+  .folio-menu nav a {font-size:clamp(1.6rem,7.5vw,2.25rem);min-height:44px}
+  .menu-preview a {font-size:1.15rem}
+  .menu-preview img {margin-bottom:.45rem}
+  .menu-preview div {margin-top:.35rem}
+
+  .portfolio .pair a:active figure {opacity:.82}
+  .portfolio .gallery-mobile-track {scroll-padding-left:0;overscroll-behavior-x:contain}
+  .portfolio .gallery-mobile-track a {scroll-snap-stop:always}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .folio-menu[open] nav a,.menu-preview img,.lost-scene strong {animation:enter-copy .45s both}
+  .folio-menu nav a:nth-child(2){animation-delay:40ms}
+  .folio-menu nav a:nth-child(3){animation-delay:80ms}
+  .folio-menu nav a:nth-child(4){animation-delay:120ms}
+  .folio-menu nav a:nth-child(5){animation-delay:160ms}
+  .folio-menu nav a:nth-child(6){animation-delay:200ms}
+  .lost-scene strong {display:block;animation-duration:1s}
+  .scene:hover:after {background:radial-gradient(ellipse 24% 45% at var(--light-x,30%) var(--light-y,40%),#9deae842,transparent),linear-gradient(120deg,#103a3c22,transparent 60%)}
+
+}
+.case-process {display:grid;gap:1rem}
+.case-process div {border-top:1px solid #fff2d936;padding-top:.85rem}
+.case-process dt {color:var(--sea);font-size:1rem;margin-bottom:.4rem}
+.case-process dd {color:#d8ded7;line-height:1.7}
+.portfolio .site-actions .language-switch {font-family:'Vazirmatn Variable',sans-serif}
+@media(max-width:390px){
+  .portfolio .site-brand {font-size:1.1rem;letter-spacing:.15em}
+  .portfolio .site-actions {gap:0}
+}
+@media(prefers-reduced-motion:no-preference) and (max-width:767px){
+  @supports (animation-timeline:view()){
+    .portrait-study,.pair figure,.wave-sheet {animation:phone-rise linear both;animation-timeline:view();animation-range:entry 0% entry 65%}
+    @keyframes phone-rise {from {opacity:.5;translate:0 16px} to {opacity:1;translate:0 0}}
+  }
+}

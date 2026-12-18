@@ -2,6 +2,7 @@
 
 import React, { useRef, useState, useEffect, useMemo, useCallback, useId } from 'react'
 import { sound } from '../../utils/audio'
+import { useLanguage } from '../context/LanguageContext'
 
 // ============================================================================
 // OLD MASTERS HERO DIORAMA
@@ -42,8 +43,8 @@ const FACES = {
 }
 
 const SCRIPT_FAMILY = '"Pinyon Script", "Snell Roundhand", "Apple Chancery", "Brush Script MT", cursive'
-const UI_FAMILY = '"Jost", "Futura", "Helvetica Neue", Arial, sans-serif'
-const SERIF_FAMILY = '"Bodoni Moda", "Didot", "Bodoni 72", "Playfair Display", "Times New Roman", serif'
+const UI_FAMILY = '"Jost", "Vazirmatn Variable", "Futura", "Helvetica Neue", Arial, sans-serif'
+const SERIF_FAMILY = '"Bodoni Moda", "Vazirmatn Variable", "Didot", "Bodoni 72", "Playfair Display", "Times New Roman", serif'
 
 const TONES = {
   noir: {
@@ -375,11 +376,11 @@ const OM_CSS = `
 .om-word { position: absolute; left: 0; right: 0; bottom: calc(var(--om-fs) * var(--om-base) * -1 + 1.4vh); margin: 0; text-align: center; white-space: nowrap; font-family: var(--om-face); font-weight: var(--om-weight); font-size: var(--om-fs); line-height: 1; letter-spacing: calc(var(--om-tracking) * 1em); text-transform: uppercase; transform: translate3d(calc(var(--om-px) * 8px), calc(var(--om-lift) + var(--om-py) * 5px), 0); transition: transform 1.6s cubic-bezier(0.7, 0, 0.18, 1) 0.35s; }
 .om-root[data-phase="load"] .om-wordlayer { z-index: 5; }
 .om-root[data-phase="load"] .om-word { transition: none; }
-.om-l, .om-init { display: inline-block; pointer-events: auto; color: transparent; -webkit-text-stroke: 1px var(--om-word-a); background-image: linear-gradient(to top, var(--om-word) 0%, var(--om-word) calc(var(--om-fill) - 1.2%), var(--om-glow) calc(var(--om-fill) - 0.4%), var(--om-glow) calc(var(--om-fill) + 0.3%), transparent calc(var(--om-fill) + 1.4%)); -webkit-background-clip: text; background-clip: text; opacity: 0; transform: translate3d(0, 10px, 0); transition: opacity 0.9s ease calc(0.5s + var(--i) * 55ms), transform 1.1s cubic-bezier(0.16, 1, 0.3, 1) calc(0.5s + var(--i) * 55ms), -webkit-text-stroke-color 0.4s ease, background-image 0.4s ease; }
+.om-l, .om-init { display: inline-block; pointer-events: auto; color: var(--om-word); opacity: 0; transform: translate3d(0, 10px, 0); transition: opacity 0.9s ease calc(0.5s + var(--i) * 55ms), transform 1.1s cubic-bezier(0.16, 1, 0.3, 1) calc(0.5s + var(--i) * 55ms), -webkit-text-stroke-color 0.4s ease; }
 .om-root[data-up="true"] .om-l, .om-root[data-up="true"] .om-init { opacity: 1; transform: none; }
-.om-root[data-phase="landing"] .om-l, .om-root[data-phase="unveil"] .om-l, .om-root[data-phase="landing"] .om-init, .om-root[data-phase="unveil"] .om-init { background-image: linear-gradient(to top, var(--om-word), var(--om-word)); -webkit-text-stroke-color: transparent; }
-.om-root[data-phase="landing"] .om-l:hover { background-image: linear-gradient(to top, transparent, transparent); -webkit-text-stroke-color: var(--om-word); transition: background-image 0.25s ease, -webkit-text-stroke-color 0.25s ease; cursor: default; }
-.om-root[data-phase="landing"] .om-init, .om-root[data-phase="unveil"] .om-init { background-image: linear-gradient(to top, var(--om-accent), var(--om-accent)); }
+.om-root[data-phase="landing"] .om-l, .om-root[data-phase="unveil"] .om-l, .om-root[data-phase="landing"] .om-init, .om-root[data-phase="unveil"] .om-init { color: var(--om-word); -webkit-text-stroke-color: transparent; }
+.om-root[data-phase="landing"] .om-l:hover { color: var(--om-accent); -webkit-text-stroke-color: var(--om-word); transition: color 0.25s ease, -webkit-text-stroke-color 0.25s ease; cursor: default; }
+.om-root[data-phase="landing"] .om-init, .om-root[data-phase="unveil"] .om-init { color: var(--om-accent); }
 .om-sheen { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent 30%, var(--om-glow-c) 48%, var(--om-glow-d) 50%, var(--om-glow-c) 52%, transparent 70%); background-size: 260% 100%; background-position: 120% 0; opacity: 0; mix-blend-mode: screen; }
 .om-root[data-phase="unveil"] .om-sheen { animation: om-sheen 1.1s cubic-bezier(0.4, 0, 0.2, 1) both; }
 @keyframes om-sheen { 0% { opacity: 1; background-position: 120% 0; } 100% { opacity: 1; background-position: -40% 0; } }
@@ -454,9 +455,9 @@ const OM_CSS = `
 .om-ratio { font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--om-muted); display: inline-flex; align-items: center; gap: 8px; }
 .om-ratio i { display: inline-block; width: 3px; height: 3px; border-radius: 50%; background: var(--om-accent); }
 
-.om-copy { position: absolute; left: 50%; top: 22%; transform: translate(-50%, 0); text-align: center; width: min(92vw, 620px); pointer-events: auto; opacity: 0; transition: opacity 1.4s ease 1.4s; }
+.om-copy { position: absolute; left: 50%; top: 22%; transform: translate(-50%, 0); text-align: center; width: min(92vw, 620px); padding: 0 12px; pointer-events: auto; opacity: 0; transition: opacity 1.4s ease 1.4s; }
 .om-root[data-phase="landing"] .om-copy { opacity: 1; }
-.om-tagline { font-family: var(--om-serif); font-size: clamp(20px, 2.6vw, 30px); font-weight: 400; font-style: italic; color: var(--om-text); margin: 0 0 20px; line-height: 1.25; letter-spacing: 0.02em; text-shadow: 0 2px 14px var(--om-ground-c); text-wrap: balance; }
+.om-tagline { font-family: var(--om-serif); font-size: clamp(20px, 2.6vw, 30px); font-weight: 400; font-style: italic; color: var(--om-text); margin: 0 0 20px; line-height: 1.25; letter-spacing: 0.02em; text-shadow: 0 2px 14px var(--om-ground-c); text-wrap: balance; overflow-wrap: break-word; }
 .om-tagline span { display: inline-block; opacity: 0; transform: translateY(6px); transition: opacity 0.8s ease calc(1.6s + var(--i) * 45ms), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) calc(1.6s + var(--i) * 45ms); }
 .om-root[data-phase="landing"] .om-tagline span { opacity: 1; transform: none; }
 .om-root .om-cta { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--om-rule); color: var(--om-text); background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(8px); padding: 12px 28px 11px; border-radius: 999px; font-size: 10.5px; letter-spacing: 0.26em; text-transform: uppercase; cursor: pointer; transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); box-shadow: 0 4px 20px rgba(0,0,0,0.4); }
@@ -497,7 +498,7 @@ const OM_CSS = `
   .om-copy { top: 20%; width: 88vw; }
   .om-star { top: 15.5% !important; }
   .om-star-s { top: 72% !important; }
-  .om-tagline { font-size: clamp(19px, 6vw, 26px); }
+  .om-tagline { font-size: clamp(16px, 4.8vw, 24px); line-height: 1.3; }
   .om-root .om-cta { margin-top: 14px; padding: 11px 22px 10px; }
   .om-ann { display: none; }
   .om-num { font-size: 56px; }
@@ -518,6 +519,19 @@ const OM_CSS = `
   .om-root[data-phase="unveil"] .om-sheen { animation: none; }
   .om-ring-key { transition: opacity 0.6s ease 0.4s; }
 }
+
+/* Targeted Persian typography when data-fa="true" */
+.om-root[data-fa="true"] .om-eyebrow,
+.om-root[data-fa="true"] .om-pill,
+.om-root[data-fa="true"] .om-aside,
+.om-root[data-fa="true"] .om-aside b,
+.om-root[data-fa="true"] .om-tagline,
+.om-root[data-fa="true"] .om-cta {
+  font-family: 'Vazirmatn Variable', system-ui, sans-serif;
+  font-style: normal;
+  letter-spacing: 0;
+  text-transform: none;
+}
 `
 
 export default function OldMastersHero({
@@ -537,16 +551,16 @@ export default function OldMastersHero({
   wordmark = 'FORGHANI',
   face = 'didone',
   scriptInitial = false,
-  tagline = 'Next.js, JS & TS & PostgreSQL ,building beyond imagination ',
-  eyebrow = 'Love is the key  number one',
+  tagline,
+  eyebrow,
   brand = 'E.F.',
   nav = [],
-  labels = DEFAULT_LABELS,
-  asides = DEFAULT_ASIDES,
+  labels,
+  asides,
   annotations = DEFAULT_ANNOTATIONS,
   plate = '',
   loadingLabel = 'Loading',
-  cta = { label: 'Explore Works ' },
+  cta,
   onEnter,
   onLoaded,
   tone = 'noir',
@@ -555,6 +569,54 @@ export default function OldMastersHero({
   height = '100vh',
   className = '',
 }) {
+  const { isFa } = useLanguage()
+  const activeEyebrow =
+    eyebrow !== undefined
+      ? eyebrow
+      : isFa
+        ? 'طراحی و توسعه اختصاصی وب‌سایت'
+        : 'Full-Stack Web Developer'
+  const activeTagline =
+    tagline !== undefined
+      ? tagline
+      : isFa
+        ? 'طراحی فروشگاه‌های سریع، داشبوردها و وب‌سایت‌های تعاملی اختصاصی.'
+        : 'I design and build fast e-commerce stores, dashboards, and interactive web apps.'
+  const activeLabels =
+    labels !== undefined
+      ? labels
+      : isFa
+        ? ['کد اختصاصی', 'طراحی تعاملی']
+        : ['Next.js', 'Interactive']
+  const activeAsides =
+    asides !== undefined
+      ? asides
+      : isFa
+        ? [
+            {
+              title: 'سرعت و کیفیت',
+              text: 'فروشگاه‌ها و وب‌اپلیکیشن‌های سریع با Next.js، سئوی فنی و تجربه کاربری روان روی موبایل و دسکتاپ.',
+            },
+            {
+              title: 'انیمیشن و تعامل',
+              text: 'انیمیشن‌های نرم GSAP و صحنه‌های تعاملی برای برندهایی که می‌خواهند متمایز دیده شوند.',
+            },
+          ]
+        : [
+            {
+              title: 'Performance',
+              text: 'Fast Next.js storefronts and dashboards built for real users, clean SEO, and smooth responsiveness.',
+            },
+            {
+              title: 'Craft',
+              text: 'GSAP timelines and interactive 3D scenes — motion that elevates your brand and converts visitors.',
+            },
+          ]
+  const activeCta =
+    cta !== undefined
+      ? cta
+      : { label: isFa ? 'مشاهده نمونه‌کارها' : 'Explore Works' }
+
   const pal = { ...TONES[tone], ...(palette || {}) }
   const faceDef = FACES[face] || FACES.didone
   const isDuotone = duotone === undefined ? tone === 'carmine' : duotone
@@ -742,7 +804,7 @@ export default function OldMastersHero({
     const ro = new ResizeObserver(read)
     ro.observe(el)
     return () => ro.disconnect()
-  }, [eyebrow, fontsReady])
+  }, [activeEyebrow, fontsReady])
 
   // Curtain up sequence
   useEffect(() => {
@@ -921,10 +983,10 @@ export default function OldMastersHero({
       return () => clearTimeout(t)
     }
     if (phase === 'landing') {
-      if (liveRef.current) liveRef.current.textContent = wordmark + '. ' + (tagline || '')
+      if (liveRef.current) liveRef.current.textContent = wordmark + '. ' + (activeTagline || '')
       onLoadedRef.current?.()
     }
-  }, [phase, wordmark, tagline])
+  }, [phase, wordmark, activeTagline])
 
   const rush = useCallback(() => {
     if (!skippable || phaseRef.current !== 'load') return
@@ -955,22 +1017,20 @@ export default function OldMastersHero({
     pointerRef.current.inside = false
   }
 
-  // Smooth scroll down to next section (#about / Manifesto)
+  // Smooth scroll down to Selected Works (#works-index)
   const enter = (e) => {
     if (e && e.preventDefault) e.preventDefault()
     sound.playClick()
     if (onEnterRef.current) {
       onEnterRef.current()
     } else if (typeof window !== 'undefined') {
-      if (window.__lenis) {
-        window.__lenis.scrollTo('#about', { offset: -40, duration: 1.2 })
+      const target = document.getElementById('works-index')
+      if (window.__lenis && target) {
+        window.__lenis.scrollTo(target, { offset: 0, duration: 1.2 })
+      } else if (target) {
+        target.scrollIntoView({ behavior: 'smooth' })
       } else {
-        const target = document.getElementById('about')
-        if (target) {
-          target.scrollIntoView({ behavior: 'smooth' })
-        } else {
-          window.scrollTo({ top: window.innerHeight, behavior: 'smooth' })
-        }
+        window.scrollTo({ top: window.innerHeight, behavior: 'smooth' })
       }
     }
   }
@@ -986,7 +1046,7 @@ export default function OldMastersHero({
   const pills = phase === 'load' ? (pct >= 50 ? 2 : pct >= 20 ? 1 : 0) : 2
   const leftNav = nav.slice(0, Math.ceil(nav.length / 2))
   const rightNav = nav.slice(Math.ceil(nav.length / 2))
-  const taglineWords = (tagline || '').split(/\s+/).filter(Boolean)
+  const taglineWords = (activeTagline || '').split(/\s+/).filter(Boolean)
 
   const wordBottomPx = fs * metrics.base * -1 + size.h * 0.014
   const wordMid = wordBottomPx + (fs * metrics.cap) / 2
@@ -1045,6 +1105,7 @@ export default function OldMastersHero({
       data-duotone={isDuotone ? 'true' : 'false'}
       data-instant={instant ? 'true' : 'false'}
       data-narrow={narrow ? 'true' : 'false'}
+      data-fa={isFa ? 'true' : 'false'}
       onClick={phase === 'load' ? rush : undefined}
       onKeyDown={onKey}
       onPointerMove={onPointerMove}
@@ -1131,7 +1192,7 @@ export default function OldMastersHero({
           </g>
         </svg>
 
-        <div className="om-wordlayer">
+        <div className="om-wordlayer" dir="ltr">
           <div className="om-wordclip">
             <h1
               ref={wordRef}
@@ -1246,15 +1307,23 @@ export default function OldMastersHero({
             </header>
           )}
 
-          <div className="om-rule" data-gap={eyebrow ? 'true' : 'false'} aria-hidden="true" />
-          {eyebrow && (
-            <div ref={eyebrowRef} className="om-eyebrow om-ui">
-              {eyebrow}
+          <div className="om-rule" data-gap={activeEyebrow ? 'true' : 'false'} aria-hidden="true" />
+          {activeEyebrow && (
+            <div ref={eyebrowRef}  className="om-eyebrow om-ui">
+              {activeEyebrow}
             </div>
           )}
 
-          {labels[0] && <div className="om-pill om-pill-l om-ui">{labels[0]}</div>}
-          {labels[1] && <div className="om-pill om-pill-r om-ui">{labels[1]}</div>}
+          {activeLabels[0] && (
+            <div  className="om-pill om-pill-l om-ui">
+              {activeLabels[0]}
+            </div>
+          )}
+          {activeLabels[1] && (
+            <div  className="om-pill om-pill-r om-ui">
+              {activeLabels[1]}
+            </div>
+          )}
 
           {STARS.map((s, k) => (
             <div
@@ -1269,16 +1338,16 @@ export default function OldMastersHero({
             </div>
           ))}
 
-          {asides[0] && (
-            <aside className="om-aside om-aside-l">
-              <b>{asides[0].title}</b>
-              <p>{asides[0].text}</p>
+          {activeAsides[0] && (
+            <aside className="om-aside om-aside-l" >
+              <b>{activeAsides[0].title}</b>
+              <p>{activeAsides[0].text}</p>
             </aside>
           )}
-          {asides[1] && (
-            <aside className="om-aside om-aside-r">
-              <b>{asides[1].title}</b>
-              <p>{asides[1].text}</p>
+          {activeAsides[1] && (
+            <aside className="om-aside om-aside-r" >
+              <b>{activeAsides[1].title}</b>
+              <p>{activeAsides[1].text}</p>
             </aside>
           )}
 
@@ -1300,7 +1369,7 @@ export default function OldMastersHero({
             </div>
           </div>
 
-          <div className="om-copy">
+          <div className="om-copy" >
             {taglineWords.length > 0 && (
               <p className="om-tagline">
                 {taglineWords.map((w, k) => (
@@ -1311,14 +1380,14 @@ export default function OldMastersHero({
                 ))}
               </p>
             )}
-            {cta &&
-              (cta.href ? (
-                <a className="om-cta" href={cta.href} onClick={enter}>
-                  {cta.label}
+            {activeCta &&
+              (activeCta.href ? (
+                <a className="om-cta"  href={activeCta.href} onClick={enter}>
+                  {activeCta.label}
                 </a>
               ) : (
-                <button type="button" className="om-cta" onClick={enter}>
-                  {cta.label}
+                <button type="button"  className="om-cta" onClick={enter}>
+                  {activeCta.label}
                 </button>
               ))}
           </div>

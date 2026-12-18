@@ -1,284 +1,247 @@
 'use client'
 
-import React, { useEffect, useState, useRef } from 'react'
+import React, { useRef } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import SoundController from './SoundController'
-import { Menu, X, ArrowUpRight, Command, Terminal } from 'lucide-react'
-import { sound } from '../../utils/audio'
+import { Menu, X, ArrowUpRight } from 'lucide-react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { useGSAP } from '@gsap/react'
+import { useLanguage } from '../context/LanguageContext'
+
+gsap.registerPlugin(ScrollTrigger)
 
 export default function Header() {
   const pathname = usePathname()
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const [visible, setVisible] = useState(true)
-  const lastScrollY = useRef(0)
-  const mobileDialogRef = useRef(null)
+  const { isFa, toggleLang } = useLanguage()
+  const dialogRef = useRef(null)
+  const progressRef = useRef(null)
 
-  // Smart scroll: hide header on scroll down and auto-hide when reaching the footer to prevent collisions
-  useEffect(() => {
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY
-      const docHeight = document.documentElement.scrollHeight
-      const winHeight = window.innerHeight
-
-      // Auto-hide completely when near footer to prevent visual collision
-      if (currentScrollY + winHeight >= docHeight - 420) {
-        setVisible(false)
-        return
-      }
-
-      if (currentScrollY < 60) {
-        setVisible(true)
-      } else if (currentScrollY > lastScrollY.current + 8) {
-        setVisible(false)
-      } else if (currentScrollY < lastScrollY.current - 8) {
-        setVisible(true)
-      }
-      lastScrollY.current = currentScrollY
+  useGSAP(() => {
+    const bar = progressRef.current
+    if (!bar) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      gsap.set(bar, { scaleX: 0 })
+      return
     }
 
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
+    gsap.fromTo(
+      bar,
+      { scaleX: 0 },
+      {
+        scaleX: 1,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: document.documentElement,
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: 0.15,
+        },
+      }
+    )
+  }, [pathname])
 
-  const navLinks = [
-    { href: '/', label: 'Overview' },
-    { href: '/works', label: 'Works' },
-    { href: '/about', label: 'About' },
-    { href: '/lab', label: 'Lab' },
+  const links = [
+    { href: '/', en: 'Home', fa: 'خانه' },
+    { href: '/works', en: 'Work', fa: 'پروژه‌ها' },
+    { href: '/#services', en: 'Services', fa: 'خدمات' },
+    { href: '/about', en: 'About', fa: 'درباره' },
+    { href: '/#contact', en: 'Contact', fa: 'تماس' },
   ]
 
-  const handleMobileNav = () => {
-    sound.playClick()
-    setMobileMenuOpen(false)
-  }
-
-  // Sync native top-layer mobile dialog state and pause Lenis wheel capture
-  useEffect(() => {
-    const dialog = mobileDialogRef.current
-    if (!dialog) return
-
-    if (mobileMenuOpen) {
-      if (!dialog.open) dialog.showModal()
-      window.__lenis?.stop()
-    } else {
-      if (dialog.open) dialog.close()
-      window.__lenis?.start()
-    }
-  }, [mobileMenuOpen])
-
-  const openTeleportFromMobile = () => {
-    setMobileMenuOpen(false)
-    sound.playClick()
-    setTimeout(() => {
-      window.dispatchEvent(new CustomEvent('open-command-palette'))
-    }, 150)
-  }
-
-  const openTerminalFromMobile = () => {
-    setMobileMenuOpen(false)
-    sound.playClick()
-    setTimeout(() => {
-      window.dispatchEvent(new CustomEvent('open-dev-terminal'))
-    }, 150)
-  }
+  const closeMenu = () => dialogRef.current?.close()
 
   return (
     <>
       <a href="#main-content" className="visually-hidden skip-link">
-        Skip to main content
+        {isFa ? 'رفتن به محتوا' : 'Skip to content'}
       </a>
 
-      <header
-        className={`fixed top-0 left-0 right-0 z-50 px-5 sm:px-10 py-4 flex items-center justify-between pointer-events-none transition-transform duration-300 ease-out ${
-          visible ? 'translate-y-0' : '-translate-y-full'
-        }`}
-      >
-        {/* Left: Signature Brand Mark */}
-        <div className="pointer-events-auto flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#ff6b5b] border border-[#f4ede0]/20 shadow-xl shrink-0">
+      <header className="sticky top-0 z-40 bg-[#ff5b00] text-white border-b border-white/15">
+        {/* Top 2px Scroll-Scrubbed Progress Hairline */}
+        <div
+          ref={progressRef}
+          aria-hidden="true"
+          className="absolute bottom-0 left-0 right-0 h-[2px] bg-white/90 origin-left scale-x-0 pointer-events-none"
+        />
+
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+          {/* Left Wordmark */}
           <Link
             href="/"
-            data-cursor="HOME"
-            className="group flex items-center gap-2 text-[#14213d] hover:text-[#0c1527] transition-colors shrink-0"
+            dir={isFa ? 'rtl' : 'ltr'}
+            className={`text-lg font-bold tracking-tight text-white hover:opacity-85 transition-opacity whitespace-nowrap ${
+              isFa ? 'fa-text' : ''
+            }`}
           >
-            <span className="font-syne font-black tracking-tight text-sm sm:text-base whitespace-nowrap">
-              ELYAS
-            </span>
+            {isFa ? 'الیاس®' : 'Elyas®'}
           </Link>
-        </div>
 
-        {/* Center: Primary Navigation */}
-        <nav
-          aria-label="Primary"
-          className="pointer-events-auto hidden md:flex items-center px-2.5 py-1.5 rounded-full bg-[#0c1527]/85 backdrop-blur-xl border border-[#f4ede0]/15 text-xs font-mono uppercase tracking-wider shadow-2xl"
-        >
-          <ul className="flex items-center gap-1 list-none m-0 p-0">
-            {navLinks.map((item) => {
+          {/* Center Navigation (Desktop) */}
+          <nav
+            aria-label={isFa ? 'منوی اصلی' : 'Main navigation'}
+            className="hidden md:flex items-center gap-7"
+          >
+            {links.map((item) => {
               const isActive =
                 item.href === '/'
                   ? pathname === '/'
-                  : pathname.startsWith(item.href)
+                  : !item.href.startsWith('/#') && pathname.startsWith(item.href)
 
               return (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    aria-current={isActive ? 'page' : undefined}
-                    data-cursor="NAV"
-                    className={`inline-flex items-center px-4 py-1.5 rounded-full transition-all duration-300 font-medium ${
-                      isActive
-                        ? 'bg-[#ff6b5b] text-[#14213d] font-bold shadow-md underline decoration-[#14213d]/60 decoration-2 underline-offset-4'
-                        : 'text-[#f4ede0]/80 hover:text-[#f4ede0] hover:bg-[#f4ede0]/10'
-                    }`}
-                  >
-                    {item.label}
-                  </Link>
-                </li>
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  dir={isFa ? 'rtl' : 'ltr'}
+                  className={`text-xs sm:text-[13px] transition-opacity whitespace-nowrap ${
+                    isActive
+                      ? 'text-white font-semibold underline underline-offset-4'
+                      : 'text-white/90 hover:text-white'
+                  } ${isFa ? 'fa-text' : ''}`}
+                >
+                  {isFa ? item.fa : item.en}
+                </Link>
               )
             })}
-          </ul>
-        </nav>
-
-        {/* Right: Ambient Controls & Contact CTA */}
-        <div className="pointer-events-auto flex items-center gap-2 sm:gap-2.5 shrink-0">
-          <div className="sm:flex items-center px-3 py-1.5 rounded-full bg-[#0c1527]/80 backdrop-blur-xl border border-[#f4ede0]/15 shadow-xl">
-            <SoundController />
-          </div>
-
-          <a
-            href="mailto:elyasfgidev@gmail.com"
-            data-cursor="CONTACT"
-            className="hidden sm:inline-flex items-center gap-1.5 text-xs uppercase font-syne font-bold tracking-wider px-4 py-2 rounded-full border border-[#ff6b5b]/40 bg-[#ff6b5b] text-[#14213d] hover:bg-[#ff8577] transition-all duration-300 shadow-lg transform hover:scale-105 shrink-0"
-          >
-            <span>Let&apos;s Talk</span>
-          </a>
-
-          {/* Mobile Menu Toggle Button */}
-          <button
-            type="button"
-            onClick={() => {
-              sound.playClick()
-              setMobileMenuOpen((prev) => !prev)
-            }}
-            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            aria-expanded={mobileMenuOpen}
-            aria-controls="mobile-nav-drawer"
-            className="md:hidden min-w-11 min-h-11 inline-flex items-center justify-center p-2.5 rounded-full bg-[#0c1527]/85 backdrop-blur-md border border-[#f4ede0]/20 text-[#f4ede0] hover:text-[#ff6b5b] transition-colors cursor-pointer"
-          >
-            {mobileMenuOpen ? <X className="w-5 h-5" aria-hidden="true" /> : <Menu className="w-5 h-5" aria-hidden="true" />}
-          </button>
-        </div>
-      </header>
-
-      {/* Native Modal Mobile Navigation Drawer */}
-      <dialog
-        ref={mobileDialogRef}
-        id="mobile-nav-drawer"
-        aria-labelledby="mobile-nav-title"
-        closedby="any"
-        onClose={() => setMobileMenuOpen(false)}
-        className="md:hidden m-0 p-0 max-w-none max-h-none w-full h-dvh bg-[#0c1527]/95 backdrop-blur-2xl text-[#f4ede0] border-0"
-      >
-        <div className="flex flex-col justify-between min-h-dvh p-6 sm:p-8 pt-6 overflow-y-auto">
-          {/* Top Bar with brand mark and explicit close button */}
-          <div className="flex items-center justify-between pb-6 border-b border-[#f4ede0]/10">
-            <span id="mobile-nav-title" className="font-syne font-black text-lg text-[#f4ede0]">
-              ELYAS
-            </span>
-            <button
-              type="button"
-              onClick={() => {
-                sound.playClick()
-                setMobileMenuOpen(false)
-              }}
-              aria-label="Close navigation menu"
-              className="min-w-11 min-h-11 inline-flex items-center justify-center p-2.5 rounded-full bg-[#14213d] border border-[#f4ede0]/15 text-[#f4ede0] hover:text-[#ff6b5b] hover:border-[#ff6b5b]/50 transition-colors cursor-pointer"
-            >
-              <X className="w-5 h-5" aria-hidden="true" />
-            </button>
-          </div>
-
-          {/* Nav Links */}
-          <nav aria-label="Mobile" className="py-8">
-            <ul className="flex flex-col gap-4 list-none m-0 p-0">
-              {navLinks.map((item) => {
-                const isActive =
-                  item.href === '/'
-                    ? pathname === '/'
-                    : pathname.startsWith(item.href)
-
-                return (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      aria-current={isActive ? 'page' : undefined}
-                      onClick={handleMobileNav}
-                      className={`text-2xl sm:text-3xl font-syne font-black uppercase tracking-tight py-2.5 border-b border-[#f4ede0]/10 flex items-center justify-between ${
-                        isActive
-                          ? 'text-[#ff6b5b] border-l-2 border-l-[#ff6b5b] pl-3'
-                          : 'text-[#f4ede0]'
-                      }`}
-                    >
-                      <span>{item.label}</span>
-                      <ArrowUpRight className="w-4 h-4 text-[#c4b7a1]" aria-hidden="true" />
-                    </Link>
-                  </li>
-                )
-              })}
-            </ul>
           </nav>
 
-          {/* Mobile Tools & Channels */}
-          <div className="space-y-4 pt-6 border-t border-[#f4ede0]/15">
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={openTeleportFromMobile}
-                className="flex-1 min-h-11 py-2.5 px-3 rounded-full bg-[#14213d] border border-[#f4ede0]/15 text-[#f4ede0] text-xs font-mono flex items-center justify-center gap-1.5 hover:border-[#ff6b5b]/50"
-              >
-                <Command className="w-3.5 h-3.5 text-[#ff6b5b]" aria-hidden="true" />
-                <span>Teleport</span>
-              </button>
-              <button
-                type="button"
-                onClick={openTerminalFromMobile}
-                className="flex-1 min-h-11 py-2.5 px-3 rounded-full bg-[#14213d] border border-[#f4ede0]/15 text-[#f4ede0] text-xs font-mono flex items-center justify-center gap-1.5 hover:border-[#ff6b5b]/50"
-              >
-                <Terminal className="w-3.5 h-3.5 text-[#ff6b5b]" aria-hidden="true" />
-                <span>Dev CLI</span>
-              </button>
-            </div>
-
-            <div className="flex items-center gap-4 text-xs font-mono uppercase tracking-widest text-[#f4ede0]/85">
-              <a
-                href="https://github.com/Elyasforghani"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 py-2 hover:text-[#ff6b5b]"
-              >
-                GitHub <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
-              </a>
-              <span aria-hidden="true">•</span>
-              <a
-                href="https://www.linkedin.com/in/elyas-forghani-b4746b263/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 py-2 hover:text-[#ff6b5b]"
-              >
-                LinkedIn <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
-              </a>
-            </div>
-
-            <a
-              href="mailto:elyasfgidev@gmail.com"
-              onClick={handleMobileNav}
-              className="block w-full text-center py-3.5 rounded-full bg-[#ff6b5b] text-[#14213d] font-syne font-bold text-xs uppercase tracking-widest hover:bg-[#ff8577] transition-colors"
+          {/* Right Controls: Language Switch + Menu */}
+          <div className="flex items-center gap-3 shrink-0">
+            <button
+              type="button"
+              onClick={toggleLang}
+              aria-label={isFa ? 'Switch to English' : 'تغییر زبان به فارسی'}
+              className="px-3 py-1.5 bg-white/15 hover:bg-white/25 text-white text-xs font-mono transition-colors cursor-pointer whitespace-nowrap"
             >
-              Initiate Contact →
-            </a>
+              {isFa ? 'EN' : 'فارسی'}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => dialogRef.current?.showModal()}
+              aria-haspopup="dialog"
+              aria-label={isFa ? 'باز کردن منو' : 'Open menu'}
+              className="md:hidden inline-flex items-center justify-center w-10 h-10 text-white hover:bg-white/15 transition-colors cursor-pointer"
+            >
+              <Menu className="w-5 h-5" aria-hidden="true" />
+            </button>
           </div>
         </div>
-      </dialog>
+
+        {/* Full-Screen Dark Slide-Over Menu */}
+        <dialog
+          ref={dialogRef}
+          aria-label={isFa ? 'منوی سایت' : 'Site menu'}
+          className="m-0 p-0 max-w-none max-h-none w-full h-dvh bg-[#120d0b] text-white border-0"
+        >
+          <div className="min-h-dvh max-w-7xl mx-auto px-6 sm:px-10 py-6 flex flex-col justify-between">
+            <div className="flex items-center justify-between h-12 border-b border-white/10 pb-4">
+              <Link
+                href="/"
+                onClick={closeMenu}
+                className={`text-lg font-bold tracking-tight text-white ${isFa ? 'fa-text' : ''}`}
+              >
+                {isFa ? 'الیاس®' : 'Elyas®'}
+              </Link>
+              <button
+                type="button"
+                onClick={closeMenu}
+                aria-label={isFa ? 'بستن منو' : 'Close menu'}
+                className="inline-flex items-center justify-center w-11 h-11 text-white hover:text-[#ff5b00] transition-colors cursor-pointer"
+              >
+                <X className="w-6 h-6" aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 py-10 my-auto items-center">
+              <nav aria-label={isFa ? 'منوی تمام‌صفحه' : 'Full-screen navigation'} className="lg:col-span-7 flex flex-col">
+                {links.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={closeMenu}
+                    dir={isFa ? 'rtl' : 'ltr'}
+                    className={`group flex items-center justify-between py-4 border-b border-white/10 text-3xl sm:text-5xl font-bold uppercase tracking-tight text-white hover:text-[#ff5b00] transition-colors ${
+                      isFa ? 'fa-text' : ''
+                    }`}
+                  >
+                    <span>{isFa ? item.fa : item.en}</span>
+                    <span className="text-2xl font-light text-white/50 group-hover:text-[#ff5b00] transition-colors">
+                      +
+                    </span>
+                  </Link>
+                ))}
+              </nav>
+
+              <div
+                dir={isFa ? 'rtl' : 'ltr'}
+                className={`lg:col-span-5 space-y-8 border-t lg:border-t-0 lg:border-l border-white/10 pt-8 lg:pt-0 lg:pl-12 ${
+                  isFa ? 'fa-text' : ''
+                }`}
+              >
+                <div>
+                  <p className="text-xs font-mono uppercase tracking-widest text-white/50 mb-2">
+                    {isFa ? 'ایمیل مستقیم' : 'Contact Email'}
+                  </p>
+                  <a
+                    href="mailto:elyasfgidev@gmail.com"
+                    dir="ltr"
+                    className="text-lg sm:text-xl font-medium text-white hover:text-[#ff5b00] transition-colors"
+                  >
+                    elyasfgidev@gmail.com
+                  </a>
+                </div>
+
+                <div>
+                  <p className="text-xs font-mono uppercase tracking-widest text-white/50 mb-2">
+                    {isFa ? 'وضعیت همکاری' : 'Availability'}
+                  </p>
+                  <p className="text-base text-white/90">
+                    {isFa
+                      ? 'آمادهٔ پذیرش پروژه‌های وب و همکاری تمام‌وقت'
+                      : 'Available for freelance projects & full-time roles'}
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-5 pt-2 text-sm text-white/75">
+                  <a
+                    href="https://github.com/Elyasforghani"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 hover:text-[#ff5b00] transition-colors"
+                  >
+                    <span>GitHub</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </a>
+                  <a
+                    href="https://www.linkedin.com/in/elyas-forghani-b4746b263/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 hover:text-[#ff5b00] transition-colors"
+                  >
+                    <span>LinkedIn</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </a>
+                  <a
+                    href="https://www.instagram.com/elyasforghani.dev"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 hover:text-[#ff5b00] transition-colors"
+                  >
+                    <span>Instagram</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div className="pt-4 border-t border-white/10 text-xs text-white/50 flex items-center justify-between">
+              <span>&copy; {new Date().getFullYear()} Elyas Forghani</span>
+              <span>Next.js &bull; TypeScript &bull; AI</span>
+            </div>
+          </div>
+        </dialog>
+      </header>
     </>
   )
 }

@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "plus jakarta sans",
+        "createdAt": "2026-12-16T11:05:26.999Z",
+        "reason": "Codex design review: the English body and utility styles share this readable supporting face. Anton provides the distinctive condensed headings and Vazirmatn handles Persian. Verified the pairing on desktop and mobile."
+      }
+    ]
+  }
+}
