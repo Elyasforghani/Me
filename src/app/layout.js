@@ -12,17 +12,26 @@ import './globals.css';
 import './poster.css';
 import { LanguageProvider } from './context/LanguageContext';
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
+  ? process.env.NEXT_PUBLIC_SITE_URL
+  : process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : process.env.VERCEL_URL
+      ? `https://${process.env.VERCEL_URL}`
+      : 'https://elyasforghani.com';
+
 const title = 'Elyas Forghani — Full-stack Developer & AI Specialist';
 const description =
   'Hire Elyas Forghani for full-stack development, bilingual websites, online stores and AI integrations.';
 
 export const metadata = {
-  metadataBase: new URL('https://elyasforghani.com'),
+  metadataBase: new URL(siteUrl),
   title: { default: title, template: '%s — Elyas Forghani' },
   description,
   authors: [{ name: 'Elyas Forghani' }],
   openGraph: {
     type: 'website',
+    url: siteUrl,
     siteName: 'Elyas Forghani',
     title,
     description,
