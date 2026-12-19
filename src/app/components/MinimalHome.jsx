@@ -1,123 +1,124 @@
 'use client'
 
 import React, { useRef, useState } from 'react'
-import Image from 'next/image'
-import Link from 'next/link'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import {
   ArrowUpRight,
-  ArrowDown,
   Compass,
   Code2,
   Layers,
   Rocket,
-  Asterisk,
+  Plus,
 } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
-import { PROJECTS } from '../../data/projects'
+import OrbitHero from './OrbitHero'
+import SelectedWorkShowcase from './SelectedWorkShowcase'
+import CapabilityBlueprintCard from './CapabilityBlueprintCard'
+import CapabilitiesWebGL from './CapabilitiesWebGL'
+import VideoScrollReel from './VideoScrollReel'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const SERVICES = [
+const CAPABILITIES = [
   {
-    num: '001',
+    num: '01',
     slug: 'bayt-mousavi',
-    images: [
-      '/images/projects/bayt-current.webp',
-      '/images/projects/bayt-arabic.webp',
-    ],
-    enTitle: 'WEBSITES & LANDING PAGES',
-    faTitle: 'وب‌سایت‌های اختصاصی و لندینگ',
+    image: '/images/projects/bayt-current.webp',
+    enTitle: 'Bilingual Websites & Landing Pages',
+    faTitle: 'وب‌سایت‌های دوزبانه و لندینگ‌پیج',
     enDesc:
-      'Fast, responsive bilingual websites with sharp typography and full Persian RTL / English LTR support.',
+      'Fast, responsive Persian RTL and English LTR websites engineered with crisp Swiss typography, technical SEO, and effortless scannability.',
     faDesc:
-      'طراحی وب‌سایت‌های سریع، واکنش‌گرا و دوزبانه با تایپوگرافی دقیق و پشتیبانی کامل از فارسی و انگلیسی.',
+      'وب‌سایت‌های سریع و واکنش‌گرا با پشتیبانی کامل فارسی و انگلیسی، تایپوگرافی دقیق و سئوی فنی.',
+    enMeta: 'NEXT.JS · BILINGUAL RTL/LTR · SEO',
+    faMeta: 'Next.js · دوزبانه و راست‌چین · سئو',
     tags: [
       ['Next.js App Router', 'Next.js'],
-      ['Bilingual RTL / LTR', 'دوزبانه و راست‌چین'],
+      ['RTL / LTR Systems', 'دوزبانه و راست‌چین'],
       ['Technical SEO', 'سئوی فنی'],
-      ['Mobile-First UI', 'ریسپانسیو موبایل'],
     ],
   },
   {
-    num: '002',
+    num: '02',
     slug: 'gpm-studio',
-    images: [
-      '/images/projects/gpm-latest.jpg',
-      '/images/projects/gpm-collections.webp',
-      '/images/projects/gpm-feature.webp',
-    ],
-    enTitle: 'ONLINE STORES & E-COMMERCE',
-    faTitle: 'فروشگاه‌های اینترنتی اختصاصی',
+    image: '/images/projects/gpm-latest.jpg',
+    enTitle: 'Custom Online Stores & Admin Panels',
+    faTitle: 'فروشگاه‌های اختصاصی و پنل مدیریت',
     enDesc:
-      'Custom e-commerce storefronts built for conversion — product galleries, cart flows, and admin panels.',
+      'Custom storefronts with fast product catalogs, cart & checkout, OTP login, and real-time order management.',
     faDesc:
-      'فروشگاه‌های آنلاین سریع و اختصاصی با گالری محصولات، سبد خرید و پنل مدیریت سفارش‌ها.',
+      'فروشگاه‌های اینترنتی اختصاصی با سبد خرید، فرآیند تسویه، سرعت لود بالا و پنل مدیریت سفارش‌ها.',
+    enMeta: 'GPM STUDIO · E-COMMERCE · LIVE',
+    faMeta: 'GPM Studio · فروشگاه زنده',
     tags: [
-      ['Custom Storefront', 'فروشگاه اختصاصی'],
-      ['Cart & Checkout', 'سبد خرید و تسویه'],
-      ['Admin Dashboard', 'پنل مدیریت'],
-      ['Fast Image Loading', 'سرعت لود بالا'],
+      ['Next.js', 'Next.js'],
+      ['Cart Flow', 'سبد خرید و تسویه'],
+      ['Admin Panel', 'پنل مدیریت'],
     ],
   },
   {
-    num: '003',
-    slug: 'nextjs-usermanagement',
-    images: ['/images/projects/usermanagement.webp'],
-    enTitle: 'WEB APPS & AI INTEGRATIONS',
-    faTitle: 'وب‌اپلیکیشن و هوش مصنوعی',
+    num: '03',
+    slug: 'kazhro',
+    image: '/images/projects/kazhro-dashboard.jpg',
+    enTitle: 'Full-Stack Web Apps, Auth & Dashboards',
+    faTitle: 'وب‌اپلیکیشن، پنل کاربری و سیستم ورود',
     enDesc:
-      'Dashboards connected to PostgreSQL and REST APIs, plus AI-powered search and support tools.',
+      'Production dashboards, OTP/biometric authentication flows, PostgreSQL/Prisma APIs, and AI workflows engineered for desktop & mobile.',
     faDesc:
-      'ساخت داشبوردهای متصل به دیتابیس PostgreSQL و API، به همراه ابزارهای هوشمند جست‌وجو و پشتیبانی.',
+      'داشبوردهای عملیاتی، صفحات ورود ریسپانسیو (OTP و اثر انگشت)، APIهای متصل به PostgreSQL و ابزارهای هوش مصنوعی.',
+    enMeta: 'KAZHRO · HOST DASHBOARD & AUTH FLOWS',
+    faMeta: 'کژرو · پنل میزبان و سیستم ورود',
     tags: [
-      ['React & TypeScript', 'React و TypeScript'],
-      ['PostgreSQL & APIs', 'دیتابیس و API'],
-      ['AI Workflows', 'ابزارهای هوش مصنوعی'],
-      ['GSAP Motion', 'انیمیشن‌های GSAP'],
+      ['Host & Admin UI', 'پنل مدیریت و میزبان'],
+      ['OTP & Auth UX', 'ورود ریسپانسیو و OTP'],
+      ['PostgreSQL & AI', 'دیتابیس و هوش مصنوعی'],
     ],
   },
 ]
 
 const PROCESS_STEPS = [
   {
+    num: '01',
     icon: Compass,
-    enTitle: 'DISCOVERY',
+    enTime: 'Day 1–2',
+    faTime: 'روز ۱ تا ۲',
+    enTitle: 'Discovery',
     faTitle: 'شناخت نیاز',
-    enDesc:
-      'Define who the website serves, key goals, and the clearest path for visitors to convert.',
-    faDesc:
-      'بررسی مخاطب، هدف سایت و مهم‌ترین کاری که بازدیدکننده باید در همان نگاه اول انجام دهد.',
+    enDesc: 'We define who the site is for, what they need to do, and the clearest path to launch.',
+    faDesc: 'بررسی هدف کسب‌وکار، مخاطب سایت و کوتاه‌ترین مسیر برای تبدیل بازدیدکننده به مشتری.',
   },
   {
+    num: '02',
     icon: Layers,
-    enTitle: 'PLANNING',
-    faTitle: 'طراحی ساختار',
-    enDesc:
-      'Map out the pages, mobile layout, visual direction, and transparent timeline & quote.',
-    faDesc:
-      'مشخص کردن صفحات اصلی، چیدمان موبایل، سبک بصری و اعلام زمان‌بندی و هزینهٔ شفاف.',
+    enTime: 'Week 1',
+    faTime: 'هفتهٔ اول',
+    enTitle: 'Architecture & UI',
+    faTitle: 'ساختار و رابط کاربری',
+    enDesc: 'Wireframes, mobile layouts, database schema, and a clear scope before writing code.',
+    faDesc: 'طراحی ساختار صفحات، نسخهٔ موبایل، مدل داده و اعلام زمان‌بندی و هزینهٔ شفاف.',
   },
   {
+    num: '03',
     icon: Code2,
-    enTitle: 'DEVELOPMENT',
-    faTitle: 'کدنویسی و توسعه',
-    enDesc:
-      'Build the interface in Next.js, connect databases & APIs, and tune smooth animations.',
-    faDesc:
-      'پیاده‌سازی رابط کاربری با Next.js، اتصال داده‌ها و تنظیم انیمیشن‌ها و تعامل‌های نرم.',
+    enTime: 'Week 2–3',
+    faTime: 'هفتهٔ ۲ تا ۳',
+    enTitle: 'Next.js & AI Build',
+    faTitle: 'کدنویسی و هوش مصنوعی',
+    enDesc: 'Clean Next.js code, PostgreSQL APIs, custom dashboards, and purposeful motion.',
+    faDesc: 'پیاده‌سازی با Next.js، اتصال دیتابیس و API و افزودن انیمیشن‌های دقیق و روان.',
   },
   {
+    num: '04',
     icon: Rocket,
-    enTitle: 'LAUNCH',
-    faTitle: 'انتشار و پشتیبانی',
-    enDesc:
-      'Test across devices, deploy on your domain, set up SEO, and review handover together.',
-    faDesc:
-      'تست کامل روی نمایشگرهای مختلف، انتشار روی دامنهٔ شما و تحویل همراه با پشتیبانی.',
+    enTime: 'Launch',
+    faTime: 'انتشار',
+    enTitle: 'Launch & Handover',
+    faTitle: 'انتشار و تحویل',
+    enDesc: 'Cross-device testing, live deployment, SEO setup, and clean handover documentation.',
+    faDesc: 'تست روی دستگاه‌های مختلف، دیپلوی روی دامنه، تنظیم سئو و تحویل مستند.',
   },
 ]
 
@@ -125,58 +126,46 @@ const PLANS = {
   project: {
     enBadge: 'ONE-TIME PROJECT',
     faBadge: 'پروژهٔ اختصاصی',
-    enTitle: 'CUSTOM WEBSITE OR STORE',
+    enTitle: 'Custom Website or Store',
     faTitle: 'سایت یا فروشگاه اختصاصی',
     enDelivery: '2–4 Weeks',
     faDelivery: '۲ تا ۴ هفته',
-    enRevisions: 'Iterative Milestones',
-    faRevisions: 'بازبینی مرحله‌ای',
-    enStack: 'Next.js · Source Code',
-    faStack: 'Next.js · تحویل سورس‌کد',
-    enPrice: 'Custom Quote',
-    faPrice: 'برآورد شفاف',
-    enSub: 'Tailored to your scope & features',
-    faSub: 'متناسب با امکانات و نیاز کسب‌وکار',
+    enCode: 'Full Next.js Ownership',
+    faCode: 'تحویل کامل سورس‌کد Next.js',
     enItems: [
-      'Custom responsive design (Desktop & Mobile)',
-      'Bilingual Persian RTL & English LTR support',
-      'Product catalog, cart flow or custom dashboard',
+      'Responsive bilingual UI (Persian RTL & English LTR)',
+      'Storefront, cart flow & custom admin dashboard',
       'Technical SEO & Core Web Vitals optimization',
-      'Full deployment & handover walkthrough',
+      'PostgreSQL, REST APIs & payment integrations',
+      'Full deployment, handover & documentation',
     ],
     faItems: [
-      'طراحی اختصاصی و کاملاً ریسپانسیو (موبایل و دسکتاپ)',
-      'پشتیبانی کامل از فارسی (راست‌چین) و انگلیسی',
-      'فروشگاه اینترنتی، سبد خرید یا داشبورد اختصاصی',
+      'رابط کاربری اختصاصی و دوزبانه (فارسی و انگلیسی)',
+      'فروشگاه اینترنتی، سبد خرید و پنل مدیریت سفارش',
       'سئوی فنی و بهینه‌سازی سرعت لود صفحات',
-      'استقرار روی دامنه و آموزش کامل مدیریت سایت',
+      'اتصال دیتابیس، API و درگاه‌های پرداخت',
+      'استقرار روی دامنه و تحویل همراه با آموزش',
     ],
   },
-  retainer: {
-    enBadge: 'ONGOING SUPPORT',
+  care: {
+    enBadge: 'ONGOING CARE',
     faBadge: 'پشتیبانی و توسعه',
-    enTitle: 'DEDICATED ENGINEERING CARE',
+    enTitle: 'Dedicated Engineering Support',
     faTitle: 'پشتیبانی و توسعهٔ مستمر',
     enDelivery: 'Priority SLA',
     faDelivery: 'پاسخ‌گویی سریع',
-    enRevisions: 'Continuous',
-    faRevisions: 'توسعهٔ مداوم',
-    enStack: 'AI · APIs · Perf',
-    faStack: 'هوش مصنوعی · API · سرعت',
-    enPrice: 'Monthly Plan',
-    faPrice: 'قرارداد ماهانه',
-    enSub: 'For growing stores & live products',
-    faSub: 'مناسب فروشگاه‌ها و محصولات در حال رشد',
+    enCode: 'Monthly Retainer',
+    faCode: 'همکاری ماهانه',
     enItems: [
-      'New landing pages, features & seasonal drops',
-      'AI search, chat support & workflow integrations',
+      'New landing pages, product flows & seasonal drops',
+      'AI search, smart support & workflow automation',
       'Database tuning, backups & uptime monitoring',
       'Ongoing UI polish & conversion improvements',
       'Direct priority channel for your team',
     ],
     faItems: [
-      'افزودن صفحات جدید، امکانات و کمپین‌های فصلی',
-      'اتصال ابزارهای هوش مصنوعی، جست‌وجو و پشتیبانی',
+      'اضافه کردن صفحات جدید، امکانات و کمپین‌های فصلی',
+      'اتصال جست‌وجوی هوشمند و ابزارهای هوش مصنوعی',
       'بهینه‌سازی دیتابیس، بکاپ و پایش پایداری سایت',
       'بهبود مداوم رابط کاربری و نرخ تبدیل مشتری',
       'ارتباط مستقیم و اولویت‌دار برای تیم شما',
@@ -188,36 +177,36 @@ const FAQS = [
   {
     enQ: 'What do you need to quote a project?',
     faQ: 'برای برآورد هزینه چه اطلاعاتی لازم است؟',
-    enA: 'Tell me who will use the site, what they should be able to do, and your target timeline. A brief outline is enough to start.',
-    faA: 'بگویید مخاطب سایت کیست، چه کارهایی باید بتواند انجام دهد و چه زمانی به سایت نیاز دارید. برای شروع یک توضیح کوتاه کافی است.',
+    enA: 'Share your business goals, core pages or store features, and desired launch window. I respond within 24 hours with a clear scope, timeline, and quote.',
+    faA: 'هدف سایت، صفحات یا امکانات مورد نیاز و زمان‌بندی تقریبی را بنویسید. ظرف کمتر از ۲۴ ساعت با پیشنهاد دقیق و شفاف پاسخ می‌دهم.',
   },
   {
-    enQ: 'Why custom Next.js instead of a generic template?',
+    enQ: 'Why custom Next.js instead of templates?',
     faQ: 'مزیت سایت اختصاصی Next.js نسبت به قالب‌های آماده چیست؟',
-    enA: 'Custom Next.js sites load significantly faster, avoid bloated plugins, offer stronger security, and give complete freedom for bespoke design and dashboards.',
-    faA: 'سایت اختصاصی Next.js سرعت لود بسیار بالاتری دارد، وابسته به افزونه‌های سنگین نیست، امنیت بالاتری دارد و برای طراحی اختصاصی و داشبوردها دست شما را کاملاً باز می‌گذارد.',
+    enA: 'Custom Next.js sites load significantly faster, skip bloated plugins, offer stronger security, and give complete freedom for bespoke UI and backend logic.',
+    faA: 'سرعت لود بسیار بالاتر، امنیت بهتر، نبود وابستگی به افزونه‌های سنگین و آزادی کامل برای طراحی اختصاصی و داشبوردها.',
   },
   {
-    enQ: 'Can you work on an existing site?',
+    enQ: 'Can you redesign or optimize an existing site?',
     faQ: 'روی سایت فعلی من هم کار می‌کنید؟',
-    enA: 'Yes. Send a public link and describe where customers get stuck. I will review that flow before recommending improvements.',
-    faA: 'بله. لینک سایت و توضیحی دربارهٔ بخش‌هایی که نیاز به بهبود دارد بفرستید تا قبل از پیشنهاد تغییر، آن را بررسی کنم.',
+    enA: 'Yes. Send a public link and tell me where visitors get stuck. I will review performance, UX, and architecture before recommending improvements.',
+    faA: 'بله. لینک سایت را بفرستید تا سرعت، تجربه کاربری و نقاط اصطکاک مشتری را بررسی و پیشنهاد اصلاح ارائه کنم.',
   },
   {
     enQ: 'What happens at handover and after launch?',
     faQ: 'در زمان تحویل و پس از انتشار چه اتفاقی می‌افتد؟',
-    enA: 'We walk through the live site, how to manage content, and deployment. Ongoing support and feature updates can be arranged as needed.',
-    faA: 'با هم سایت منتشرشده و روش مدیریت بخش‌ها را مرور می‌کنیم. پشتیبانی مستمر و افزودن امکانات جدید هم در ادامه قابل انجام است.',
+    enA: 'We walk through the live site, admin workflows, and deployment setup together. Ongoing feature work and maintenance can be added anytime.',
+    faA: 'با هم سایت منتشرشده و نحوه مدیریت محتوا را مرور می‌کنیم. پشتیبانی مستمر و افزودن امکانات جدید هم هر زمان قابل هماهنگی است.',
   },
 ]
 
-function Eyebrow({ label, isFa }) {
+function Eyebrow({ label, isFa, dark = false }) {
   return (
     <div
       dir={isFa ? 'rtl' : 'ltr'}
-      className={`flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.14em] text-[#767676] mb-3 ${
-        isFa ? 'fa-text' : ''
-      }`}
+      className={`flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.14em] mb-3 ${
+        dark ? 'text-white/65' : 'text-[#66645e]'
+      } ${isFa ? 'fa-text' : ''}`}
     >
       <span className="w-2 h-2 rounded-full bg-[#ff5b00] shrink-0" aria-hidden="true" />
       <span>{label}</span>
@@ -237,7 +226,7 @@ function RevealHeading({ children, className = '', dir = 'ltr' }) {
   return (
     <motion.h2
       dir={dir}
-      initial={{ opacity: 0.25, y: 14 }}
+      initial={{ opacity: 0.2, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 'some' }}
       transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
@@ -248,732 +237,336 @@ function RevealHeading({ children, className = '', dir = 'ltr' }) {
   )
 }
 
-function ServiceRow({ srv, isFa }) {
-  const [imgIdx, setImgIdx] = useState(0)
-  const currentSrc = srv.images[imgIdx] || srv.images[0]
-
-  return (
-    <div className="py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-      {/* Left: Number */}
-      <div className="lg:col-span-2 flex items-center gap-2 text-xs font-mono text-[#767676]">
-        <span className="w-1.5 h-1.5 rounded-full bg-[#ff5b00]" aria-hidden="true" />
-        <span>{srv.num}</span>
-      </div>
-
-      {/* Center: Title + Description + Clean Borderless Tags */}
-      <div
-        dir={isFa ? 'rtl' : 'ltr'}
-        className={`lg:col-span-5 space-y-4 ${isFa ? 'fa-text' : ''}`}
-      >
-        <h3 className="font-syne font-bold text-2xl sm:text-3xl tracking-tight text-[#111111]">
-          {isFa ? srv.faTitle : srv.enTitle}
-        </h3>
-        <p className="text-sm sm:text-base text-[#767676] leading-relaxed">
-          {isFa ? srv.faDesc : srv.enDesc}
-        </p>
-        <div className="flex flex-wrap gap-2 pt-2">
-          {srv.tags.map(([enTag, faTag]) => (
-            <span
-              key={enTag}
-              className="px-3 py-1.5 bg-[#eeeeec] text-xs font-medium text-[#111111]"
-            >
-              {isFa ? faTag : enTag}
-            </span>
-          ))}
-        </div>
-      </div>
-
-      {/* Right: Clean Borderless 16:10 Project Preview with Pagination Dots */}
-      <div className="lg:col-span-5">
-        <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#efeeec] group">
-          <Link href={`/works/${srv.slug}`} className="block w-full h-full">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={currentSrc}
-                initial={{ opacity: 0.45 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0.45 }}
-                transition={{ duration: 0.25 }}
-                className="relative w-full h-full"
-              >
-                <Image
-                  src={currentSrc}
-                  fill
-                  sizes="(max-width: 1024px) 92vw, 38vw"
-                  alt={isFa ? srv.faTitle : srv.enTitle}
-                  className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
-                />
-              </motion.div>
-            </AnimatePresence>
-          </Link>
-
-          {srv.images.length > 1 && (
-            <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1.5 bg-white/95 px-2.5 py-1.5 shadow-sm">
-              {srv.images.map((src, i) => (
-                <button
-                  key={src}
-                  type="button"
-                  aria-label={`Preview ${i + 1}`}
-                  aria-pressed={i === imgIdx}
-                  onClick={() => setImgIdx(i)}
-                  className={`h-2 transition-all cursor-pointer ${
-                    i === imgIdx ? 'w-5 bg-[#ff5b00]' : 'w-2 bg-[#cccccc] hover:bg-[#111111]'
-                  }`}
-                />
-              ))}
-            </div>
-          )}
-
-          <Link
-            href={`/works/${srv.slug}`}
-            aria-label={isFa ? srv.faTitle : srv.enTitle}
-            className="absolute bottom-3 right-3 z-10 w-9 h-9 bg-white text-[#111111] flex items-center justify-center hover:bg-[#ff5b00] hover:text-white transition-colors"
-          >
-            <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-          </Link>
-        </div>
-      </div>
-    </div>
-  )
-}
-
 export default function MinimalHome() {
   const { isFa } = useLanguage()
   const reduce = useReducedMotion()
   const containerRef = useRef(null)
+  const [activeCap, setActiveCap] = useState(0)
   const [planMode, setPlanMode] = useState('project')
   const activePlan = PLANS[planMode]
 
-  const bySlug = (slug) => PROJECTS.find((p) => p.slug === slug)
-  const userManagement = bySlug('nextjs-usermanagement')
-  const kazhro = bySlug('kazhro')
-  const secondaryProjects = [userManagement, kazhro].filter(Boolean)
-
-  // Awwwards-grade GSAP ScrollTrigger Choreography
+  // GSAP ScrollTrigger Choreography
   useGSAP(
     () => {
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
-      // 1. Hero scrubbed depth parallax (never touches opacity!)
-      const heroTl = gsap.timeline({
-        scrollTrigger: {
-          trigger: '.js-hero',
-          start: 'top top',
-          end: 'bottom top',
-          scrub: 0.6,
-        },
-      })
-      heroTl
-        .to('.js-hero-ghost', { xPercent: -6, y: 24, ease: 'none' }, 0)
-        .to('.js-hero-portrait', { y: 44, ease: 'none' }, 0)
-        .to('.js-hero-float-card', { y: -48, ease: 'none' }, 0)
-
-      // 2. Editorial curtain clip-path reveals for magazine project images
-      gsap.utils.toArray('.js-curtain').forEach((el) => {
-        const img = el.querySelector('.js-curtain-img')
+      // Scrubbed horizontal orange progress rail across Process cards
+      const rail = containerRef.current?.querySelector('.js-process-rail')
+      if (rail) {
         gsap.fromTo(
-          el,
-          { clipPath: 'inset(10% 0% 0% 0%)' },
-          {
-            clipPath: 'inset(0% 0% 0% 0%)',
-            duration: 0.85,
-            ease: 'power3.out',
-            scrollTrigger: { trigger: el, start: 'top 90%', once: true },
-          }
-        )
-        if (img) {
-          gsap.fromTo(
-            img,
-            { scale: 1.08 },
-            {
-              scale: 1,
-              duration: 0.95,
-              ease: 'power3.out',
-              scrollTrigger: { trigger: el, start: 'top 90%', once: true },
-            }
-          )
-        }
-      })
-
-      // 3. Scrubbed / drawn horizontal section divider hairlines
-      gsap.utils.toArray('.js-rule').forEach((rule) => {
-        gsap.fromTo(
-          rule,
+          rail,
           { scaleX: 0 },
           {
             scaleX: 1,
             transformOrigin: 'left center',
-            duration: 0.9,
-            ease: 'power2.out',
-            scrollTrigger: { trigger: rule, start: 'top 92%', once: true },
-          }
-        )
-      })
-
-      // 4. Staggered black process monoliths entrance + desktop scrub depth
-      const processCards = gsap.utils.toArray('.js-process-card')
-      if (processCards.length > 0) {
-        gsap.fromTo(
-          processCards,
-          { y: 42 },
-          {
-            y: 0,
-            duration: 0.75,
-            stagger: 0.1,
-            ease: 'power3.out',
-            scrollTrigger: { trigger: '.js-process-grid', start: 'top 86%', once: true },
-          }
-        )
-
-        const mm = gsap.matchMedia()
-        mm.add('(min-width: 1024px)', () => {
-          const altCards = processCards.filter((_, i) => i % 2 === 1)
-          gsap.to(altCards, {
-            y: -20,
             ease: 'none',
             scrollTrigger: {
               trigger: '.js-process-grid',
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: 0.7,
+              start: 'top 80%',
+              end: 'bottom 55%',
+              scrub: 0.5,
             },
-          })
-        })
+          }
+        )
       }
+
+      // 5. Staggered rise on Process cards
+      gsap.fromTo(
+        '.js-process-card',
+        { y: 26 },
+        {
+          y: 0,
+          duration: 0.65,
+          stagger: 0.08,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: '.js-process-grid', start: 'top 86%', once: true },
+        }
+      )
     },
     { scope: containerRef }
   )
 
   return (
-    <div ref={containerRef}>
+    <div ref={containerRef} className="bg-[#f5f4f0] text-[#0d0d0d]">
       {/* =====================================================================
-          01 / SEAMLESS #ff5b00 ORANGE HERO (Scrubbed Depth Parallax)
+          01 / 3D CYLINDRICAL ORBIT HERO (Desktop 3D Ring + Crisp Mobile Hero)
           ===================================================================== */}
-      <section className="js-hero relative overflow-hidden bg-[#ff5b00] text-white min-h-[82svh] md:min-h-[calc(100vh-4rem)] flex flex-col justify-between">
-        {/* Giant faint ghosted background wordmark */}
-        <div
-          aria-hidden="true"
-          className="js-hero-ghost pointer-events-none select-none absolute inset-x-0 top-2 sm:top-4 flex justify-center overflow-hidden z-0"
-        >
-          <span className="font-syne font-black uppercase tracking-tighter text-[22vw] leading-[0.82] text-white/[0.08] whitespace-nowrap">
-            ELYAS
-          </span>
-        </div>
-
-        {/* Dramatic Full-Height Studio Portrait — grounded flush at bottom on mobile & desktop */}
-        <div className="js-hero-portrait hero-portrait-enter pointer-events-none absolute inset-x-0 bottom-0 flex justify-center items-end z-10">
-          <Image
-            src="/images/elyas-studio.png"
-            width={1254}
-            height={1254}
-            priority
-            sizes="(max-width: 768px) 100vw, 60vw"
-            alt={isFa ? 'الیاس فرقانی' : 'Elyas Forghani'}
-            className="w-[88vw] max-w-[380px] h-auto md:w-auto md:max-w-none md:h-[90vh] object-contain object-bottom"
-          />
-        </div>
-
-        {/* Continuous 4x3 white architectural grid */}
-        <div
-          aria-hidden="true"
-          className="hero-grid-overlay pointer-events-none absolute inset-0 z-15"
-        />
-
-        {/* Mobile bottom gradient scrim for legible white text over portrait */}
-        <div
-          aria-hidden="true"
-          className="md:hidden pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#ff5b00]/90 via-[#ff5b00]/35 to-transparent z-[15]"
-        />
-
-        {/* Foreground Content Grid */}
-        <div className="relative z-20 max-w-7xl w-full mx-auto px-5 sm:px-8 pt-8 pb-6 md:py-12 flex-1 flex flex-col justify-between gap-6">
-          <div className="flex flex-col md:flex-row md:items-start justify-between gap-6 pt-2 md:pt-14">
-            <p
-              dir={isFa ? 'rtl' : 'ltr'}
-              className={`max-w-[270px] text-xs sm:text-sm font-medium uppercase leading-relaxed tracking-wide text-white drop-shadow-sm ${
-                isFa ? 'fa-text text-sm sm:text-base' : ''
-              }`}
-            >
-              {isFa
-                ? 'توسعه‌دهندهٔ فول‌استک و متخصص هوش مصنوعی؛ طراحی سایت دوزبانه، فروشگاه و وب‌اپلیکیشن.'
-                : 'I BUILD BILINGUAL WEBSITES, ONLINE STORES & AI-POWERED WEB APPS.'}
-            </p>
-
-            {/* Right Floating White Featured Card (Newest GPM Studio shot) */}
-            <Link
-              href="/works/gpm-studio"
-              className="js-hero-float-card hidden md:block crosshair-card w-56 lg:w-64 bg-white text-[#111111] p-2.5 shadow-2xl hover:-translate-y-1.5 transition-transform duration-300"
-            >
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#110a1a]">
-                <Image
-                  src="/images/projects/gpm-latest.jpg"
-                  fill
-                  sizes="260px"
-                  alt="GPM Studio"
-                  className="object-cover"
-                />
-              </div>
-              <div className="pt-2.5 pb-0.5 flex items-center justify-between text-[11px] font-mono">
-                <span className="inline-flex items-center gap-1.5 font-semibold text-[#111111]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#ff5b00]" aria-hidden="true" />
-                  GPM STUDIO
-                </span>
-                <span className="text-[#767676]">/E-Commerce</span>
-              </div>
-            </Link>
-          </div>
-
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div dir={isFa ? 'rtl' : 'ltr'} className={isFa ? 'fa-text' : ''}>
-              <span dir="ltr" className="inline-block text-xs font-mono text-white/90 mb-1">
-                &copy;2026
-              </span>
-              <h1
-                className={`font-syne font-black uppercase tracking-[-0.04em] leading-[0.84] text-white ${
-                  isFa
-                    ? 'fa-text text-[clamp(3.8rem,9.5vw,8.5rem)] leading-[0.95]'
-                    : 'text-[clamp(4.2rem,11.5vw,11rem)]'
-                }`}
-              >
-                {isFa ? 'الیاس' : 'ELYAS'}
-              </h1>
-            </div>
-
-            <a
-              href="#contact"
-              dir={isFa ? 'rtl' : 'ltr'}
-              className={`group flex items-center justify-between gap-4 bg-[#0e0e0e] text-white p-2.5 pr-3.5 shadow-2xl border border-white/10 hover:border-white/40 transition-colors w-full sm:w-auto sm:max-w-sm ${
-                isFa ? 'fa-text' : ''
-              }`}
-            >
-              <div className="flex items-center gap-3 min-w-0">
-                <div className="relative w-12 h-12 shrink-0 overflow-hidden bg-[#1c1c1c]">
-                  <Image
-                    src="/images/me.jpg"
-                    fill
-                    sizes="48px"
-                    alt={isFa ? 'الیاس فرقانی' : 'Elyas Forghani'}
-                    className="object-cover"
-                  />
-                </div>
-                <div className="min-w-0">
-                  <span className="block text-[10px] font-mono uppercase tracking-wider text-white/60">
-                    {isFa ? 'شروع همکاری' : "Let's Talk"}
-                  </span>
-                  <span className="block text-sm font-semibold text-white truncate">
-                    {isFa ? 'الیاس فرقانی' : 'Elyas Forghani'}
-                  </span>
-                  <span className="block text-[11px] text-white/70 truncate">
-                    {isFa ? 'فول‌استک و هوش مصنوعی' : 'Full-Stack & AI'}
-                  </span>
-                </div>
-              </div>
-              <span className="w-8 h-8 bg-white text-[#0e0e0e] flex items-center justify-center shrink-0 group-hover:bg-[#ff5b00] group-hover:text-white transition-colors">
-                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-              </span>
-            </a>
-          </div>
-        </div>
-      </section>
+      <OrbitHero />
 
       {/* =====================================================================
-          02 / IMPACT / ABOUT BAND
+          02 / SELECTED WORK — INTERACTIVE AWWWARDS STACKING SHOWCASE
           ===================================================================== */}
-      <section className="max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-20 md:py-28">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          <div className="lg:col-span-7">
-            <Eyebrow
-              label={isFa ? 'تجربه‌های دیجیتال دقیق' : 'BETTER DIGITAL EXPERIENCES'}
-              isFa={isFa}
-            />
+      <SelectedWorkShowcase />
+
+      {/* =====================================================================
+          02.5 / GSAP SCROLLTRIGGER PINNED VIDEO REEL
+          ===================================================================== */}
+      <VideoScrollReel />
+
+      {/* =====================================================================
+          03 / DARK OBSIDIAN CAPABILITIES BAND + THREE.JS WEBGL SCENE
+          ===================================================================== */}
+      <section
+        id="services"
+        className="relative overflow-hidden bg-[#0d0d0d] text-white py-14 sm:py-24 md:py-32"
+      >
+        <CapabilitiesWebGL activeIdx={activeCap} />
+
+        {/* Subtle legibility vignette over WebGL */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0d0d0d]/85 via-[#0d0d0d]/55 to-transparent"
+        />
+
+        <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
+          <div className="mb-8 sm:mb-14">
+            <Eyebrow label={isFa ? '۰۳ / تخصص‌ها و خدمات' : '03 / CAPABILITIES'} isFa={isFa} dark />
             <RevealHeading
               dir={isFa ? 'rtl' : 'ltr'}
-              className={`editorial-h2 text-[1.85rem] sm:text-5xl lg:text-[3.75rem] ${
+              className={`editorial-h2 editorial-h2-dark text-[1.9rem] sm:text-5xl lg:text-[3.75rem] max-w-4xl ${
                 isFa ? 'fa-text text-3xl sm:text-5xl leading-[1.2]' : ''
               }`}
             >
               {isFa ? (
                 <>
-                  تأثیر من از طریق <span>مهندسی تمیز</span>
+                  خدماتی که <span>ارائه می‌دهم.</span>
                 </>
               ) : (
                 <>
-                  MY IMPACT THROUGH <span>CLEAN ENGINEERING</span>
+                  SERVICES &amp; <span>CAPABILITIES.</span>
                 </>
               )}
             </RevealHeading>
           </div>
 
-          <div className="lg:col-span-5 flex items-center justify-between lg:justify-end gap-8">
-            <motion.div
-              aria-hidden="true"
-              animate={reduce ? undefined : { rotate: 360 }}
-              transition={{ repeat: Infinity, duration: 18, ease: 'linear' }}
-              className="hidden sm:flex items-center justify-center text-[#d4d4d2]"
-            >
-              <Asterisk className="w-16 h-16 stroke-[1.25]" />
-            </motion.div>
-          </div>
-        </div>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            {/* Left 6 cols: Interactive Capability Rows */}
+            <div className="lg:col-span-6 border-t border-b border-[#262626] divide-y divide-[#262626]">
+              {CAPABILITIES.map((cap, idx) => {
+                const isActive = idx === activeCap
+                return (
+                  <button
+                    key={cap.num}
+                    type="button"
+                    onClick={() => setActiveCap(idx)}
+                    aria-pressed={isActive}
+                    dir={isFa ? 'rtl' : 'ltr'}
+                    className={`relative w-full text-left py-5 sm:py-7 px-4 sm:px-5 transition-colors cursor-pointer ${
+                      isActive ? 'bg-white/[0.03]' : 'hover:bg-white/[0.02]'
+                    } ${isFa ? 'text-right fa-text' : ''}`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="cap-accent-bar"
+                        aria-hidden="true"
+                        className={`absolute top-0 bottom-0 w-[3px] bg-[#ff5b00] ${
+                          isFa ? 'right-0' : 'left-0'
+                        }`}
+                      />
+                    )}
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center mt-14">
-          <div className="lg:col-span-5">
-            <div className="relative aspect-[4/3] max-w-sm overflow-hidden bg-[#efeeec]">
-              <Image
-                src="/images/elyas-stand.jpg"
-                fill
-                sizes="(max-width: 1024px) 90vw, 35vw"
-                alt={isFa ? 'الیاس فرقانی در حال کار' : 'Elyas Forghani'}
-                className="object-cover"
-              />
+                    <div className="flex items-start justify-between gap-4">
+                      <div className="flex items-baseline gap-4 min-w-0">
+                        <span
+                          dir="ltr"
+                          className={`text-xs font-mono shrink-0 ${
+                            isActive ? 'text-[#ff5b00]' : 'text-white/40'
+                          }`}
+                        >
+                          {cap.num}
+                        </span>
+                        <h3
+                          className={`font-syne font-bold text-lg sm:text-xl transition-colors ${
+                            isActive ? 'text-white' : 'text-white/65'
+                          }`}
+                        >
+                          {isFa ? cap.faTitle : cap.enTitle}
+                        </h3>
+                      </div>
+
+                      <ArrowUpRight
+                        className={`w-4 h-4 shrink-0 mt-1 transition-colors ${
+                          isActive ? 'text-[#ff5b00]' : 'text-white/35'
+                        }`}
+                        aria-hidden="true"
+                      />
+                    </div>
+
+                    <AnimatePresence initial={false}>
+                      {isActive && (
+                        <motion.div
+                          initial={reduce ? false : { opacity: 0, height: 0 }}
+                          animate={{ opacity: 1, height: 'auto' }}
+                          exit={{ opacity: 0, height: 0 }}
+                          transition={{ duration: 0.24 }}
+                          className="overflow-hidden"
+                        >
+                          <p className="mt-3 text-sm text-white/65 leading-relaxed ps-6 sm:ps-8">
+                            {isFa ? cap.faDesc : cap.enDesc}
+                          </p>
+                          <div className="mt-4 flex flex-wrap gap-2 ps-6 sm:ps-8">
+                            {cap.tags.map(([enTag, faTag]) => (
+                              <span
+                                key={enTag}
+                                className="px-2.5 py-1 border border-white/15 bg-white/[0.04] text-[11px] font-mono text-white/80"
+                              >
+                                {isFa ? faTag : enTag}
+                              </span>
+                            ))}
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </button>
+                )
+              })}
             </div>
-          </div>
 
-          <div
-            dir={isFa ? 'rtl' : 'ltr'}
-            className={`lg:col-span-7 space-y-10 ${isFa ? 'fa-text' : ''}`}
-          >
-            <div className="space-y-4">
-              <p className="text-base sm:text-xl text-[#111111] font-medium leading-relaxed max-w-2xl">
-                {isFa
-                  ? 'از جست‌وجوی یک اقامتگاه تا انتخاب یک کارت کلکسیونی، رابط‌هایی می‌سازم که قدم بعدی کاربر را کاملاً واضح و ساده کند.'
-                  : 'From finding a place to stay to picking a collectible card, I build interfaces that make the user’s next step clear and effortless.'}
-              </p>
-              <a
-                download
-                href={isFa ? '/elyas-forghani-fa.pdf' : '/elyas-forghani-en.pdf'}
-                className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#111111] border-b border-[#111111] pb-1 hover:text-[#ff5b00] hover:border-[#ff5b00] transition-colors"
-              >
-                <span>{isFa ? 'دانلود رزومه (PDF)' : 'Download Résumé (PDF)'}</span>
-                <ArrowDown className="w-3.5 h-3.5" aria-hidden="true" />
-              </a>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 pt-6 border-t border-[#e5e5e3]">
-              <div>
-                <span className="block font-syne font-extrabold text-5xl sm:text-6xl text-[#111111]" dir="ltr">
-                  100%
-                </span>
-                <p className="mt-2 text-xs font-mono uppercase tracking-wider text-[#767676]">
-                  {isFa ? 'کدنویسی اختصاصی و بدون قالب' : 'Custom Next.js Code'}
-                </p>
-              </div>
-              <div>
-                <span className="block font-syne font-extrabold text-4xl sm:text-5xl whitespace-nowrap text-[#111111]">
-                  EN / FA
-                </span>
-                <p className="mt-2 text-xs font-mono uppercase tracking-wider text-[#767676]">
-                  {isFa ? 'تخصص در سایت‌های دوزبانه و RTL' : 'Bilingual RTL & LTR Architecture'}
-                </p>
-              </div>
+            {/* Right 6 cols: Interactive Engineering Blueprint Card */}
+            <div className="lg:col-span-6">
+              <CapabilityBlueprintCard activeCap={activeCap} isFa={isFa} />
             </div>
           </div>
         </div>
       </section>
 
-      <div className="js-rule max-w-7xl mx-auto h-px bg-[#e5e5e3]" aria-hidden="true" />
-
       {/* =====================================================================
-          03 / NUMBERED SERVICES
+          04 / ENGINEERING PROCESS (SCRUBBED RAIL) & TRUST STRIP
           ===================================================================== */}
-      <section id="services" className="max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-20 md:py-28">
-        <Eyebrow label={isFa ? 'خدمات من' : 'OUR SERVICES'} isFa={isFa} />
-        <RevealHeading
-          dir={isFa ? 'rtl' : 'ltr'}
-          className={`editorial-h2 text-[1.85rem] sm:text-5xl lg:text-[4rem] max-w-4xl mb-14 ${
-            isFa ? 'fa-text text-3xl sm:text-5xl leading-[1.2]' : ''
-          }`}
-        >
-          {isFa ? (
-            <>
-              خدمات قدرتمند <span>برای برند شما</span>
-            </>
-          ) : (
-            <>
-              POWERFUL SERVICES <span>FOR YOUR BRAND</span>
-            </>
-          )}
-        </RevealHeading>
+      <section className="max-w-7xl mx-auto px-5 sm:px-8 py-14 sm:py-24 md:py-28">
+        <div className="mb-8 sm:mb-14">
+          <Eyebrow label={isFa ? '۰۴ / روند انجام کار' : '04 / PROCESS'} isFa={isFa} />
+          <RevealHeading
+            dir={isFa ? 'rtl' : 'ltr'}
+            className={`editorial-h2 text-[1.9rem] sm:text-5xl lg:text-[3.5rem] max-w-3xl ${
+              isFa ? 'fa-text text-3xl sm:text-5xl leading-[1.2]' : ''
+            }`}
+          >
+            {isFa ? (
+              <>
+                مسیر تبدیل ایده <span>به محصول زنده.</span>
+              </>
+            ) : (
+              <>
+                HOW PROJECTS GO <span>FROM IDEA TO LIVE.</span>
+              </>
+            )}
+          </RevealHeading>
+        </div>
 
-        <div className="divide-y divide-[#e5e5e3] border-t border-b border-[#e5e5e3]">
-          {SERVICES.map((srv) => (
-            <ServiceRow key={srv.num} srv={srv} isFa={isFa} />
+        <div className="js-process-grid relative">
+          {/* Desktop scrubbed top timeline rail aligned over the 4 cards */}
+          <div className="hidden lg:grid grid-cols-4 gap-5 mb-5 relative">
+            <div
+              aria-hidden="true"
+              className="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-px bg-[#e2e0da]"
+            >
+              <div className="js-process-rail h-full w-full bg-[#ff5b00] origin-left scale-x-0" />
+            </div>
+            {PROCESS_STEPS.map((st) => (
+              <div key={st.num} className="relative z-10 flex items-center">
+                <span
+                  aria-hidden="true"
+                  className="w-2.5 h-2.5 rounded-full bg-[#ff5b00] ring-4 ring-[#f5f4f0]"
+                />
+              </div>
+            ))}
+          </div>
+
+          <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 border-l-2 border-[#ff5b00]/30 pl-4 lg:border-l-0 lg:pl-0">
+            {PROCESS_STEPS.map((st) => {
+              const Icon = st.icon
+              return (
+                <div
+                  key={st.num}
+                  dir={isFa ? 'rtl' : 'ltr'}
+                  className={`js-process-card relative overflow-hidden bg-white border border-[#e2e0da] p-5 sm:p-7 flex flex-col justify-between min-h-[175px] sm:min-h-[245px] hover:border-[#0d0d0d] hover:-translate-y-1 hover:shadow-[0_14px_30px_-18px_rgba(13,13,13,0.18)] transition-all duration-300 ${
+                    isFa ? 'fa-text' : ''
+                  }`}
+                >
+                  <span
+                    aria-hidden="true"
+                    dir="ltr"
+                    className={`pointer-events-none select-none absolute -top-2 font-display font-black text-[5rem] leading-none text-[#f3f1eb] ${
+                      isFa ? 'left-3' : 'right-3'
+                    }`}
+                  >
+                    {st.num}
+                  </span>
+
+                  <div className="relative z-10">
+                    <div className="flex items-center justify-between gap-2 mb-5">
+                      <span className="font-mono text-xs text-[#ff5b00] font-semibold" dir="ltr">
+                        {st.num}
+                      </span>
+                      <span className="px-2 py-0.5 bg-[#f5f4f0] border border-[#e2e0da] text-[10px] font-mono uppercase tracking-wider text-[#55534e]">
+                        {isFa ? st.faTime : st.enTime}
+                      </span>
+                    </div>
+                    <Icon className="w-6 h-6 text-[#0d0d0d] stroke-[1.6] mb-4" aria-hidden="true" />
+                    <h3 className="font-syne font-bold text-lg text-[#0d0d0d]">
+                      {isFa ? st.faTitle : st.enTitle}
+                    </h3>
+                  </div>
+                  <p className="relative z-10 mt-3 text-xs sm:text-sm text-[#66645e] leading-relaxed">
+                    {isFa ? st.faDesc : st.enDesc}
+                  </p>
+                </div>
+              )
+            })}
+          </div>
+        </div>
+
+        {/* Architectural 3-Column Trust Metrics Strip */}
+        <div className="mt-10 sm:mt-14 border-t border-b border-[#e2e0da] grid grid-cols-3 divide-x divide-[#e2e0da]">
+          {[
+            ['100%', 'Custom Next.js Code', 'کدنویسی اختصاصی'],
+            ['EN / FA', 'Native RTL & LTR', 'دوزبانه واقعی'],
+            ['< 24h', 'Direct Reply', 'پاسخ زیر ۲۴ ساعت'],
+          ].map(([metric, enLabel, faLabel]) => (
+            <div key={metric} className="py-5 sm:py-8 px-2 sm:px-4 text-center">
+              <span
+                dir="ltr"
+                className="block font-syne font-extrabold text-2xl sm:text-4xl text-[#0d0d0d]"
+              >
+                {metric}
+              </span>
+              <p
+                dir={isFa ? 'rtl' : 'ltr'}
+                className={`mt-1 text-[10px] sm:text-xs font-mono uppercase tracking-wider text-[#66645e] ${
+                  isFa ? 'fa-text' : ''
+                }`}
+              >
+                {isFa ? faLabel : enLabel}
+              </p>
+            </div>
           ))}
         </div>
       </section>
 
-      <div className="js-rule max-w-7xl mx-auto h-px bg-[#e5e5e3]" aria-hidden="true" />
-
       {/* =====================================================================
-          04 / EDITORIAL MAGAZINE PROJECTS SPREAD (Curtain Reveals)
+          05 / ENGAGEMENT PLANS & FAQ SIDE-BY-SIDE
           ===================================================================== */}
-      <section id="work" className="max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-20 md:py-28">
-        <Eyebrow label={isFa ? 'نمونه‌کارها' : 'PORTFOLIO'} isFa={isFa} />
-        <RevealHeading
-          dir={isFa ? 'rtl' : 'ltr'}
-          className={`editorial-h2 text-3xl sm:text-5xl lg:text-[4rem] mb-14 ${
-            isFa ? 'fa-text text-3xl sm:text-5xl leading-[1.2]' : ''
-          }`}
-        >
-          {isFa ? (
-            <>
-              پروژه‌های <span>منتخب.</span>
-            </>
-          ) : (
-            <>
-              SELECTED <span>PROJECTS.</span>
-            </>
-          )}
-        </RevealHeading>
-
-        {/* SPREAD 1: GPM Studio — 3-Up Horizontal Photo Strip (newest hero first) */}
-        <article className="pb-16 mb-16 border-b border-[#e5e5e3]">
-          <Link href="/works/gpm-studio" className="group block">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-              {[
-                '/images/projects/gpm-latest.jpg',
-                '/images/projects/gpm-collections.webp',
-                '/images/projects/gpm-feature.webp',
-              ].map((src, idx) => (
-                <div
-                  key={src}
-                  className="js-curtain relative aspect-[16/10] w-full overflow-hidden bg-[#110a1a]"
-                >
-                  <Image
-                    src={src}
-                    fill
-                    sizes="(max-width: 768px) 92vw, 31vw"
-                    alt={`GPM Studio view ${idx + 1}`}
-                    className="js-curtain-img object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
-                  />
-                </div>
-              ))}
-            </div>
-
-            <div
-              dir={isFa ? 'rtl' : 'ltr'}
-              className={`grid grid-cols-1 md:grid-cols-12 gap-4 items-baseline ${isFa ? 'fa-text' : ''}`}
-            >
-              <div className="md:col-span-4">
-                <h3 className="font-syne font-bold text-xl sm:text-2xl text-[#111111] group-hover:text-[#ff5b00] transition-colors">
-                  {isFa ? 'فروشگاه اینترنتی GPM Studio' : 'GPM Studio'}
-                </h3>
-                <span className="text-xs font-mono text-[#767676]">
-                  {isFa ? 'فروشگاه آنلاین · Next.js' : 'E-Commerce · gpm-studio.com'}
-                </span>
-              </div>
-              <p className="md:col-span-6 text-sm text-[#555555] leading-relaxed">
-                {isFa
-                  ? 'فروشگاه اینترنتی فارسی برای کارت‌های کلکسیونی، پوستر گیمینگ و دکور اتاق با گالری محصولات و سبد خرید.'
-                  : 'A live Persian e-commerce storefront for collectible trading cards, gaming posters, and room decor with collections and cart flow.'}
-              </p>
-              <div className="md:col-span-2 md:text-right">
-                <span className="inline-flex items-center gap-1 text-xs font-mono uppercase tracking-wider text-[#111111] group-hover:text-[#ff5b00]">
-                  {isFa ? 'بررسی پروژه' : 'Case study'}
-                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </span>
-              </div>
-            </div>
-          </Link>
-        </article>
-
-        {/* SPREAD 2: Bayt Mousavi — Asymmetric Curved-Corner Spread */}
-        <article className="pb-16 mb-16 border-b border-[#e5e5e3]">
-          <Link href="/works/bayt-mousavi" className="group grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-7">
-              <div className="js-curtain relative aspect-[16/10] w-full overflow-hidden bg-[#efeeec] rounded-br-[64px]">
-                <Image
-                  src="/images/projects/bayt-current.webp"
-                  fill
-                  sizes="(max-width: 1024px) 92vw, 55vw"
-                  alt="Bayt Mousavi"
-                  className="js-curtain-img object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
-                />
-              </div>
-            </div>
-
-            <div className="lg:col-span-5 flex flex-col gap-6">
-              <div className="js-curtain relative aspect-[16/9] w-full overflow-hidden bg-[#efeeec] rounded-tl-[48px]">
-                <Image
-                  src="/images/projects/bayt-arabic.webp"
-                  fill
-                  sizes="(max-width: 1024px) 92vw, 38vw"
-                  alt="Bayt Mousavi Arabic"
-                  className="js-curtain-img object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
-                />
-              </div>
-
-              <div dir={isFa ? 'rtl' : 'ltr'} className={isFa ? 'fa-text' : ''}>
-                <h3 className="font-syne font-bold text-xl sm:text-2xl text-[#111111] group-hover:text-[#ff5b00] transition-colors">
-                  {isFa ? 'بیت موسوی' : 'Bayt Mousavi'}
-                </h3>
-                <span className="block text-xs font-mono text-[#767676] mb-2">
-                  {isFa ? 'وب‌سایت چندزبانه · فارسی و عربی' : 'Multilingual Website · Persian & Arabic'}
-                </span>
-                <p className="text-sm text-[#555555] leading-relaxed mb-3">
-                  {isFa
-                    ? 'وب‌سایتی چندزبانه برای معرفی اقامتگاه‌های مبله در تهران با ناوبری یکپارچه و تجربهٔ روان در دو زبان.'
-                    : 'A multilingual website presenting furnished accommodation in Tehran with localized Persian and Arabic experiences.'}
-                </p>
-                <span className="inline-flex items-center gap-1 text-xs font-mono uppercase tracking-wider text-[#111111] group-hover:text-[#ff5b00]">
-                  {isFa ? 'بررسی پروژه' : 'Case study'}
-                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </span>
-              </div>
-            </div>
-          </Link>
-        </article>
-
-        {/* SPREAD 3: Remaining Projects Grid + Framed Stat Box */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 mb-14">
-          {secondaryProjects.map((p) => {
-            const isComingSoon = p.slug === 'kazhro'
-            return (
-              <Link key={p.slug} href={`/works/${p.slug}`} className="group block">
-                <div className="js-curtain relative aspect-[16/10] w-full overflow-hidden bg-[#efeeec]">
-                  <Image
-                    src={p.imageSrc}
-                    fill
-                    sizes="(max-width: 768px) 92vw, 45vw"
-                    alt={isFa ? p.faTitle || p.title : p.title}
-                    className={`js-curtain-img object-cover object-top transition-transform duration-500 group-hover:scale-[1.03] ${
-                      isComingSoon ? 'blur-md scale-105' : ''
-                    }`}
-                  />
-                  {isComingSoon && (
-                    <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 px-4 py-1.5 bg-white text-[#111111] text-xs font-mono uppercase tracking-wider">
-                      {isFa ? 'به‌زودی' : 'Coming soon'}
-                    </span>
-                  )}
-                </div>
-
-                <div
-                  dir={isFa ? 'rtl' : 'ltr'}
-                  className={`mt-4 flex items-baseline justify-between gap-4 ${isFa ? 'fa-text' : ''}`}
-                >
-                  <div>
-                    <h3 className="font-syne font-bold text-lg text-[#111111] group-hover:text-[#ff5b00] transition-colors">
-                      {isFa ? p.faTitle || p.title : p.title}
-                    </h3>
-                    <p className="mt-1 text-sm text-[#767676] line-clamp-2">
-                      {isFa ? p.faShortDesc || p.shortDesc : p.shortDesc}
-                    </p>
-                  </div>
-                  <ArrowUpRight className="w-4 h-4 text-[#767676] group-hover:text-[#ff5b00] shrink-0" aria-hidden="true" />
-                </div>
-              </Link>
-            )
-          })}
-        </div>
-
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 pt-4">
-          <Link href="/works" className="btn-accent">
-            <span className={isFa ? 'fa-text' : ''}>{isFa ? 'همهٔ پروژه‌ها' : 'ALL PROJECTS'}</span>
-            <span className="btn-accent-sq">
-              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-            </span>
-          </Link>
-
-          <div
-            dir={isFa ? 'rtl' : 'ltr'}
-            className={`inline-flex items-center gap-4 px-5 py-3 border border-[#111111] bg-white ${
-              isFa ? 'fa-text' : ''
-            }`}
-          >
-            <span className="font-syne font-extrabold text-3xl text-[#111111]" dir="ltr">
-              &lt; 24h
-            </span>
-            <span className="h-8 w-px bg-[#e5e5e3]" aria-hidden="true" />
-            <span className="text-xs font-mono uppercase tracking-wider text-[#111111] leading-tight">
-              {isFa ? (
-                <>
-                  پاسخ‌گویی زیر ۲۴ ساعت <br /> و بررسی رایگان
-                </>
-              ) : (
-                <>
-                  DIRECT RESPONSE <br /> &amp; SCOPE REVIEW
-                </>
-              )}
-            </span>
-          </div>
-        </div>
-      </section>
-
-      <div className="js-rule max-w-7xl mx-auto h-px bg-[#e5e5e3]" aria-hidden="true" />
-
-      {/* =====================================================================
-          05 / PROCESS: 4 SCULPTURAL STAGGERED BLACK MONOLITHS (GSAP Scrub)
-          ===================================================================== */}
-      <section className="max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-20 md:py-28">
-        <Eyebrow label={isFa ? 'روند انجام پروژه' : 'MY WORK PROCESS'} isFa={isFa} />
-        <RevealHeading
-          dir={isFa ? 'rtl' : 'ltr'}
-          className={`editorial-h2 text-[1.85rem] sm:text-5xl lg:text-[3.85rem] max-w-4xl mb-14 ${
-            isFa ? 'fa-text text-3xl sm:text-5xl leading-[1.2]' : ''
-          }`}
-        >
-          {isFa ? (
-            <>
-              فرآیند کاری <span>که نتیجه می‌دهد</span>
-            </>
-          ) : (
-            <>
-              DEVELOPMENT PROCESS <span>THAT WORKS</span>
-            </>
-          )}
-        </RevealHeading>
-
-        <div className="js-process-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-start">
-          {PROCESS_STEPS.map((st, idx) => {
-            const Icon = st.icon
-            const staggered = idx % 2 === 1 ? 'lg:mt-12' : ''
-            return (
-              <div
-                key={st.enTitle}
-                dir={isFa ? 'rtl' : 'ltr'}
-                className={`js-process-card bg-[#0d0d0d] text-white p-7 sm:p-8 min-h-[210px] sm:min-h-[260px] lg:min-h-[330px] flex flex-col justify-between ${staggered} ${
-                  isFa ? 'fa-text' : ''
-                }`}
-              >
-                <div>
-                  <div className="w-10 h-10 flex items-center justify-center text-[#ff5b00] mb-6 lg:mb-12">
-                    <Icon className="w-7 h-7" aria-hidden="true" />
-                  </div>
-                  <h3 className="font-syne font-bold text-xl uppercase tracking-tight text-white">
-                    {isFa ? st.faTitle : st.enTitle}
-                  </h3>
-                </div>
-                <p className="mt-6 text-xs sm:text-sm text-white/70 leading-relaxed">
-                  {isFa ? st.faDesc : st.enDesc}
-                </p>
-              </div>
-            )
-          })}
-        </div>
-      </section>
-
-      <div className="js-rule max-w-7xl mx-auto h-px bg-[#e5e5e3]" aria-hidden="true" />
-
-      {/* =====================================================================
-          06 / SIMPLE PLANS FOR EVERY NEED
-          ===================================================================== */}
-      <section className="max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-20 md:py-28">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-12">
+      <section
+        id="faq"
+        className="max-w-7xl mx-auto px-5 sm:px-8 pt-2 sm:pt-4 pb-14 sm:pb-24 md:pb-28"
+      >
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 sm:gap-8 mb-8 sm:mb-12">
           <div>
-            <Eyebrow label={isFa ? 'مدل همکاری' : 'ENGAGEMENT'} isFa={isFa} />
+            <Eyebrow label={isFa ? '۰۵ / مدل همکاری' : '05 / ENGAGEMENT'} isFa={isFa} />
             <RevealHeading
               dir={isFa ? 'rtl' : 'ltr'}
-              className={`editorial-h2 text-[1.85rem] sm:text-5xl lg:text-[3.85rem] ${
+              className={`editorial-h2 text-[1.9rem] sm:text-5xl lg:text-[3.5rem] max-w-2xl ${
                 isFa ? 'fa-text text-3xl sm:text-5xl leading-[1.2]' : ''
               }`}
             >
               {isFa ? (
                 <>
-                  مسیرهای شفاف <span>برای هر نیاز</span>
+                  مسیرهای ساده <span>برای شروع همکاری</span>
                 </>
               ) : (
                 <>
-                  SIMPLE PLANS <span>FOR EVERY NEED</span>
+                  SIMPLE WAYS <span>TO WORK TOGETHER</span>
                 </>
               )}
             </RevealHeading>
@@ -982,7 +575,7 @@ export default function MinimalHome() {
           <div
             role="group"
             aria-label={isFa ? 'انتخاب مدل همکاری' : 'Select plan type'}
-            className="inline-flex border border-[#e5e5e3] bg-white p-1 self-start w-full sm:w-auto"
+            className="inline-flex border border-[#e2e0da] bg-white p-1 self-start w-full sm:w-auto"
           >
             <button
               type="button"
@@ -991,38 +584,37 @@ export default function MinimalHome() {
               className={`flex-1 sm:flex-none px-4 py-2 text-xs font-mono uppercase tracking-wider transition-colors cursor-pointer ${
                 planMode === 'project'
                   ? 'bg-[#0d0d0d] text-white'
-                  : 'text-[#767676] hover:text-[#111111]'
+                  : 'text-[#66645e] hover:text-[#0d0d0d]'
               } ${isFa ? 'fa-text' : ''}`}
             >
               {isFa ? 'پروژه‌ای' : 'PROJECT BASED'}
             </button>
             <button
               type="button"
-              aria-pressed={planMode === 'retainer'}
-              onClick={() => setPlanMode('retainer')}
+              aria-pressed={planMode === 'care'}
+              onClick={() => setPlanMode('care')}
               className={`flex-1 sm:flex-none px-4 py-2 text-xs font-mono uppercase tracking-wider transition-colors cursor-pointer ${
-                planMode === 'retainer'
+                planMode === 'care'
                   ? 'bg-[#0d0d0d] text-white'
-                  : 'text-[#767676] hover:text-[#111111]'
+                  : 'text-[#66645e] hover:text-[#0d0d0d]'
               } ${isFa ? 'fa-text' : ''}`}
             >
-              {isFa ? 'پشتیبانی مستمر' : 'ONGOING SUPPORT'}
+              {isFa ? 'پشتیبانی مستمر' : 'ONGOING CARE'}
             </button>
           </div>
         </div>
 
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={planMode}
-            initial={reduce ? false : { opacity: 0.3, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0.3, y: -6 }}
-            transition={{ duration: 0.22 }}
-            className="grid grid-cols-1 lg:grid-cols-12 gap-5"
-          >
-            <div
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          {/* Left 5 cols: Sculptural Obsidian Plan Card */}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={planMode}
+              initial={reduce ? false : { opacity: 0.35, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0.35, y: -6 }}
+              transition={{ duration: 0.22 }}
               dir={isFa ? 'rtl' : 'ltr'}
-              className={`lg:col-span-4 bg-[#0d0d0d] text-white p-7 sm:p-9 flex flex-col justify-between gap-10 ${
+              className={`lg:col-span-5 bg-[#0d0d0d] text-white p-7 sm:p-9 space-y-6 ${
                 isFa ? 'fa-text' : ''
               }`}
             >
@@ -1035,117 +627,65 @@ export default function MinimalHome() {
                 </h3>
               </div>
 
-              <div className="space-y-3 border-t border-white/15 pt-5 text-xs font-mono">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-white/55">{isFa ? 'زمان تحویل' : 'DELIVERY TIME'}</span>
-                  <span className="text-white">{isFa ? activePlan.faDelivery : activePlan.enDelivery}</span>
+              <div className="divide-y divide-white/15 border-t border-b border-white/15 text-xs font-mono">
+                <div className="py-3 flex items-center justify-between gap-3">
+                  <span className="text-white/55">{isFa ? 'زمان تحویل' : 'TIMELINE'}</span>
+                  <span className="text-white">
+                    {isFa ? activePlan.faDelivery : activePlan.enDelivery}
+                  </span>
                 </div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-white/55">{isFa ? 'بازبینی' : 'REVISIONS'}</span>
-                  <span className="text-white">{isFa ? activePlan.faRevisions : activePlan.enRevisions}</span>
-                </div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-white/55">{isFa ? 'خروجی' : 'DELIVERABLE'}</span>
+                <div className="py-3 flex items-center justify-between gap-3">
+                  <span className="text-white/55">{isFa ? 'مالکیت کد' : 'CODE'}</span>
                   <span className="text-white" dir={isFa ? 'rtl' : 'ltr'}>
-                    {isFa ? activePlan.faStack : activePlan.enStack}
+                    {isFa ? activePlan.faCode : activePlan.enCode}
                   </span>
                 </div>
               </div>
-            </div>
 
-            <div
-              dir={isFa ? 'rtl' : 'ltr'}
-              className={`lg:col-span-8 bg-[#0d0d0d] text-white p-7 sm:p-9 flex flex-col justify-between gap-8 ${
-                isFa ? 'fa-text' : ''
-              }`}
-            >
-              <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
-                <div className="md:col-span-5">
-                  <span className="inline-block px-3 py-1 bg-white text-[#0d0d0d] text-[10px] font-mono uppercase tracking-wider font-semibold mb-4">
-                    {isFa ? 'شروع همکاری' : 'TRANSPARENT SCOPE'}
-                  </span>
-                  <p className="font-syne font-extrabold text-3xl sm:text-4xl text-white">
-                    {isFa ? activePlan.faPrice : activePlan.enPrice}
-                  </p>
-                  <p className="mt-2 text-xs text-white/65">
-                    {isFa ? activePlan.faSub : activePlan.enSub}
-                  </p>
-                </div>
-
-                <ul className="md:col-span-7 space-y-3 text-sm text-white/85">
-                  {(isFa ? activePlan.faItems : activePlan.enItems).map((item) => (
-                    <li key={item} className="flex items-start gap-2.5">
-                      <ArrowUpRight
-                        className="w-4 h-4 text-[#ff5b00] shrink-0 mt-0.5"
-                        aria-hidden="true"
-                      />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              <ul className="space-y-3 text-sm text-white/85">
+                {(isFa ? activePlan.faItems : activePlan.enItems).map((item) => (
+                  <li key={item} className="flex items-start gap-2.5">
+                    <ArrowUpRight
+                      className="w-4 h-4 text-[#ff5b00] shrink-0 mt-0.5"
+                      aria-hidden="true"
+                    />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
 
               <a
                 href="#contact"
-                className="w-full bg-white text-[#0d0d0d] hover:bg-[#f2f1ef] transition-colors flex items-center justify-between px-5 py-2.5 text-xs font-mono uppercase tracking-wider font-semibold"
+                className="w-full inline-flex items-center justify-center gap-2 bg-[#ff5b00] hover:bg-[#ff6e20] text-white py-3.5 px-5 text-sm font-medium transition-colors"
               >
-                <span>{isFa ? 'شروع کنید' : 'GET STARTED'}</span>
-                <span className="w-8 h-8 bg-[#ff5b00] text-white flex items-center justify-center">
-                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                </span>
+                <span>{isFa ? 'شروع پروژه' : 'Start Your Project'}</span>
+                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
               </a>
-            </div>
-          </motion.div>
-        </AnimatePresence>
-      </section>
+            </motion.div>
+          </AnimatePresence>
 
-      <div className="js-rule max-w-7xl mx-auto h-px bg-[#e5e5e3]" aria-hidden="true" />
-
-      {/* =====================================================================
-          07 / FAQ ACCORDION
-          ===================================================================== */}
-      <section id="faq" className="max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-20 md:py-28">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          <div className="lg:col-span-5">
-            <Eyebrow label={isFa ? 'سوالات رایج' : 'FAQ'} isFa={isFa} />
-            <RevealHeading
-              dir={isFa ? 'rtl' : 'ltr'}
-              className={`editorial-h2 text-4xl sm:text-5xl ${
-                isFa ? 'fa-text text-3xl sm:text-4xl leading-[1.25]' : ''
-              }`}
-            >
-              {isFa ? (
-                <>
-                  پرسش‌های <span>متداول</span>
-                </>
-              ) : (
-                <>
-                  FREQUENT <span>QUESTIONS</span>
-                </>
-              )}
-            </RevealHeading>
-          </div>
-
-          <div className="lg:col-span-7 space-y-3">
+          {/* Right 7 cols: Pure White FAQ Accordion */}
+          <div className="lg:col-span-7 bg-white border border-[#e2e0da] divide-y divide-[#e2e0da]">
             {FAQS.map((item, idx) => (
               <details
                 key={item.enQ}
                 open={idx === 0}
                 dir={isFa ? 'rtl' : 'ltr'}
-                className={`faq-item bg-white border border-[#e5e5e3] ${isFa ? 'fa-text' : ''}`}
+                className={`faq-item ${isFa ? 'fa-text' : ''}`}
               >
-                <summary className="px-6 py-5 flex items-center justify-between gap-4 font-medium text-sm sm:text-base text-[#111111]">
-                  <span>
-                    <span className="font-mono text-xs text-[#767676] mx-2">
-                      {String(idx + 1).padStart(2, '0')}.
+                <summary className="px-6 py-5 flex items-center justify-between gap-4 font-medium text-sm sm:text-base text-[#0d0d0d] hover:bg-[#faf9f6] transition-colors">
+                  <span className="flex items-baseline gap-3">
+                    <span className="font-mono text-xs text-[#66645e] shrink-0" dir="ltr">
+                      {String(idx + 1).padStart(2, '0')}
                     </span>
-                    {isFa ? item.faQ : item.enQ}
+                    <span>{isFa ? item.faQ : item.enQ}</span>
                   </span>
-                  <span className="faq-plus text-xl font-light text-[#111111] transition-transform duration-200 shrink-0">
-                    +
-                  </span>
+                  <Plus
+                    className="faq-plus w-4 h-4 text-[#0d0d0d] transition-transform duration-200 shrink-0"
+                    aria-hidden="true"
+                  />
                 </summary>
-                <p className="px-6 pb-5 pt-2 text-sm text-[#767676] leading-relaxed border-t border-[#e5e5e3]">
+                <p className="px-6 pb-5 pt-1 text-sm text-[#55534e] leading-relaxed">
                   {isFa ? item.faA : item.enA}
                 </p>
               </details>

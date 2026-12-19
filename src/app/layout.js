@@ -1,8 +1,13 @@
-import '@fontsource-variable/syne';
+import '@fontsource-variable/archivo';
+import '@fontsource-variable/inter';
+import '@fontsource/newsreader/latin-500.css';
+import '@fontsource/newsreader/latin-400-italic.css';
+import '@fontsource-variable/space-grotesk';
 import '@fontsource-variable/plus-jakarta-sans';
 import '@fontsource-variable/jetbrains-mono';
+import '@fontsource-variable/estedad';
+import '@fontsource/lalezar';
 import '@fontsource-variable/vazirmatn';
-import '@fontsource/anton/latin-400.css';
 import './globals.css';
 import './poster.css';
 import { LanguageProvider } from './context/LanguageContext';
@@ -32,7 +37,7 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: '#ff5b00',
+  themeColor: '#f5f4f0',
   colorScheme: 'light',
 };
 
@@ -45,7 +50,7 @@ export default function RootLayout({ children }) {
           content="UnzduDZIxVXtkHdLWoKWQmY82j7DClnclXBS0LKZohw"
         />
       </head>
-      <body className="bg-[#fafafa] text-[#111111] selection:bg-[#ff5b00] selection:text-white font-sans antialiased">
+      <body className="bg-[#f5f4f0] text-[#0d0d0d] selection:bg-[#ff5b00] selection:text-white font-sans antialiased">
         <LanguageProvider>
           <script
             type="application/ld+json"

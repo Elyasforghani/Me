@@ -4,18 +4,42 @@
 
 :root {
   --accent: #ff5b00;
-  --ink: #111111;
-  --muted: #767676;
-  --paper: #fafafa;
+  --ink: #0d0d0d;
+  --muted: #66645e;
+  --paper: #f5f4f0;
   --card: #ffffff;
-  --line: #e5e5e3;
-  --dark: #0e0e0e;
+  --line: #e2e0da;
+  --dark: #0d0d0d;
 }
 
 .poster-home {
   background: var(--paper);
   color: var(--ink);
   min-height: 100dvh;
+}
+
+/* Subtle architectural vertical grid for Swiss editorial hero */
+.swiss-grid-bg {
+  background-image: linear-gradient(
+    to right,
+    rgba(13, 13, 13, 0.045) 1px,
+    transparent 1px
+  );
+  background-size: 25% 100%;
+}
+
+/* Smooth 3D tilt container */
+.tilt-panel {
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.18s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tilt-panel {
+    transform: none !important;
+    transition: none;
+  }
 }
 
 /* Continuous 4x3 architectural grid overlay for the #ff5b00 hero */
@@ -48,10 +72,10 @@
 
 /* Two-tone editorial display heading */
 .editorial-h2 {
-  font-family: 'Syne Variable', 'Plus Jakarta Sans Variable', 'Vazirmatn Variable', sans-serif;
+  font-family: 'Archivo Variable', 'Space Grotesk Variable', 'Estedad Variable', 'Vazirmatn Variable', sans-serif;
   font-weight: 800;
-  letter-spacing: -0.04em;
-  line-height: 0.98;
+  letter-spacing: -0.035em;
+  line-height: 0.96;
   color: var(--ink);
   text-transform: uppercase;
   overflow-wrap: normal;
@@ -59,7 +83,15 @@
 }
 
 .editorial-h2 span {
-  color: #9a9a98;
+  color: #8a8882;
+}
+
+.editorial-h2-dark {
+  color: #ffffff !important;
+}
+
+.editorial-h2-dark span {
+  color: #7a7a7a !important;
 }
 
 /* Rectangular bordered button with solid #ee5014 arrow square */
@@ -216,10 +248,18 @@
 /* Targeted Persian typography without flipping global dir="ltr" */
 html[lang='fa'] .fa-text,
 html[lang='fa'] [dir='rtl'] {
-  font-family: 'Vazirmatn Variable', system-ui, sans-serif;
+  font-family: 'Estedad Variable', 'Vazirmatn Variable', system-ui, sans-serif;
   letter-spacing: 0 !important;
   text-transform: none !important;
   font-style: normal;
+}
+
+html[lang='fa'] .fa-display {
+  font-family: 'Lalezar', 'Estedad Variable', system-ui, sans-serif !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  font-style: normal !important;
 }
 
 /* FAQ details styling */
@@ -234,4 +274,5 @@ html[lang='fa'] [dir='rtl'] {
 
 .faq-item[open] summary .faq-plus {
   transform: rotate(45deg);
+  color: var(--accent);
 }

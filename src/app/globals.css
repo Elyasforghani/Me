@@ -1,18 +1,32 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: 'Syne Variable', 'Vazirmatn Variable', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono Variable', 'Vazirmatn Variable', monospace;
-  --font-fa: 'Vazirmatn Variable', system-ui, sans-serif;
+  --font-sans: 'Inter Variable', 'Plus Jakarta Sans Variable', 'Estedad Variable', 'Vazirmatn Variable', system-ui, sans-serif;
+  --font-display: 'Archivo Variable', 'Space Grotesk Variable', 'Estedad Variable', 'Vazirmatn Variable', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'Estedad Variable', 'Vazirmatn Variable', monospace;
+  --font-fa: 'Estedad Variable', 'Vazirmatn Variable', system-ui, sans-serif;
+  --font-fa-display: 'Lalezar', 'Estedad Variable', system-ui, sans-serif;
 }
 
 @layer utilities {
-  .font-sans { font-family: 'Syne Variable', 'Vazirmatn Variable', system-ui, sans-serif; }
-  .font-mono { font-family: 'JetBrains Mono Variable', 'Vazirmatn Variable', monospace; }
+  .font-sans { font-family: 'Inter Variable', 'Plus Jakarta Sans Variable', 'Estedad Variable', 'Vazirmatn Variable', system-ui, sans-serif; }
+  .font-display,
+  .font-syne {
+    font-family: 'Archivo Variable', 'Space Grotesk Variable', 'Estedad Variable', 'Vazirmatn Variable', sans-serif;
+    letter-spacing: -0.03em;
+  }
+  .font-mono { font-family: 'JetBrains Mono Variable', 'Estedad Variable', 'Vazirmatn Variable', monospace; }
   .fa-text {
-    font-family: 'Vazirmatn Variable', system-ui, sans-serif;
+    font-family: 'Estedad Variable', 'Vazirmatn Variable', system-ui, sans-serif;
     letter-spacing: 0;
     text-transform: none;
+  }
+  .fa-display {
+    font-family: 'Lalezar', 'Estedad Variable', system-ui, sans-serif;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+    font-style: normal;
   }
 }
 
@@ -40,7 +54,7 @@
   body {
     background-color: var(--bg);
     color: var(--ink);
-    font-family: 'Syne Variable', 'Vazirmatn Variable', system-ui, sans-serif;
+    font-family: 'Inter Variable', 'Plus Jakarta Sans Variable', 'Estedad Variable', 'Vazirmatn Variable', system-ui, sans-serif;
     max-width: 100vw;
     overflow-x: hidden;
   }

@@ -22,6 +22,8 @@ const ALL_PROJECTS = [
     ],
     imageSrc: '/images/projects/gpm-latest.jpg',
     gallery: [
+      { src: '/images/projects/gpm-admin-blurred.jpg', caption: 'Operations & Orders Admin Panel', faCaption: 'پنل مدیریت سفارش‌ها و فروش' },
+      { src: '/images/projects/gpm-login.jpg', caption: 'Responsive OTP Login Flow', faCaption: 'صفحه ورود ریسپانسیو با پیامک' },
       { src: '/images/projects/gpm-current.webp', caption: 'Storefront showcase', faCaption: 'نمای فروشگاه' },
       { src: '/images/projects/gpm-collections.webp', caption: 'Product collections' },
       { src: '/images/projects/gpm-feature.webp', caption: 'Featured collection' },
@@ -221,7 +223,7 @@ const ALL_PROJECTS = [
 ]
 
 
-const comingSoon = { slug: 'kazhro', title: 'Kazhro', faTitle: 'کژرو', category: 'Coming soon', faCategory: 'به‌زودی', shortDesc: 'A new project, coming soon.', faShortDesc: 'پروژه‌ای تازه، به‌زودی.', imageSrc: '/images/hero-aqua.webp', year: '', tech: [], architecture: [], liveUrl: null }
+const comingSoon = { slug: 'kazhro', title: 'Kazhro', faTitle: 'کژرو', category: 'Full-Stack', faCategory: 'فول‌استک', shortDesc: 'A full-stack travel and local stays platform for Kurdistan & Hawraman — accommodations, tours, drivers, and payments.', faShortDesc: 'پلتفرم جامع گردشگری و رزرو اقامتگاه، تور، راننده و پرداخت آنلاین در کردستان و هورامان.', imageSrc: '/images/projects/kazhro-hero.jpg', gallery: [{ src: '/images/projects/kazhro-dashboard.jpg', caption: 'Host Dashboard & Bookings', faCaption: 'پنل میزبان و مدیریت رزروها' }, { src: '/images/projects/kazhro-login.jpg', caption: 'Responsive Password & OTP Login', faCaption: 'صفحه ورود ریسپانسیو (رمز و OTP)' }], year: '2026', tech: ['Next.js', 'PostgreSQL', 'Prisma', 'Redis', 'Tailwind CSS', 'Capacitor'], architecture: [], liveUrl: null }
 const bayt = { slug: 'bayt-mousavi', title: 'Bayt Mousavi', faTitle: 'بیت موسوی', category: 'Website', faCategory: 'وب‌سایت', shortDesc: 'A multilingual website for furnished accommodation in Tehran.', faShortDesc: 'وب‌سایتی چندزبانه برای معرفی اقامتگاه‌های مبله در تهران.', longDesc: 'A multilingual website presenting furnished accommodation in Tehran, with Persian and Arabic experiences.', imageSrc: '/images/projects/bayt-current.webp', gallery: [{src:'/images/projects/bayt-arabic.webp',caption:'Arabic version'}], year: '', tech: [], architecture: [], liveUrl: 'https://baytmousavi.com' }
 const atelier = {
   slug: 'atelier', title: 'Elyas Forghani', faTitle: 'الیاس فرقانی',

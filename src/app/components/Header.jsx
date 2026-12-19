@@ -42,7 +42,6 @@ export default function Header() {
   }, [pathname])
 
   const links = [
-    { href: '/', en: 'Home', fa: 'خانه' },
     { href: '/works', en: 'Work', fa: 'پروژه‌ها' },
     { href: '/#services', en: 'Services', fa: 'خدمات' },
     { href: '/about', en: 'About', fa: 'درباره' },
@@ -57,12 +56,12 @@ export default function Header() {
         {isFa ? 'رفتن به محتوا' : 'Skip to content'}
       </a>
 
-      <header className="sticky top-0 z-40 bg-[#ff5b00] text-white border-b border-white/15">
+      <header className="sticky top-0 z-40 bg-[#f5f4f0]/92 backdrop-blur-md text-[#0d0d0d] border-b border-[#e2e0da]">
         {/* Top 2px Scroll-Scrubbed Progress Hairline */}
         <div
           ref={progressRef}
           aria-hidden="true"
-          className="absolute bottom-0 left-0 right-0 h-[2px] bg-white/90 origin-left scale-x-0 pointer-events-none"
+          className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#ff5b00] origin-left scale-x-0 pointer-events-none"
         />
 
         <div className="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
@@ -70,33 +69,31 @@ export default function Header() {
           <Link
             href="/"
             dir={isFa ? 'rtl' : 'ltr'}
-            className={`text-lg font-bold tracking-tight text-white hover:opacity-85 transition-opacity whitespace-nowrap ${
+            className={`font-syne text-lg font-black uppercase tracking-tight text-[#0d0d0d] hover:text-[#ff5b00] transition-colors whitespace-nowrap ${
               isFa ? 'fa-text' : ''
             }`}
           >
-            {isFa ? 'الیاس®' : 'Elyas®'}
+            {isFa ? 'الیاس®' : 'ELYAS®'}
           </Link>
 
           {/* Center Navigation (Desktop) */}
           <nav
             aria-label={isFa ? 'منوی اصلی' : 'Main navigation'}
-            className="hidden md:flex items-center gap-7"
+            className="hidden md:flex items-center gap-8"
           >
             {links.map((item) => {
               const isActive =
-                item.href === '/'
-                  ? pathname === '/'
-                  : !item.href.startsWith('/#') && pathname.startsWith(item.href)
+                !item.href.startsWith('/#') && pathname.startsWith(item.href)
 
               return (
                 <Link
                   key={item.href}
                   href={item.href}
                   dir={isFa ? 'rtl' : 'ltr'}
-                  className={`text-xs sm:text-[13px] transition-opacity whitespace-nowrap ${
+                  className={`text-xs sm:text-[13px] transition-colors whitespace-nowrap ${
                     isActive
-                      ? 'text-white font-semibold underline underline-offset-4'
-                      : 'text-white/90 hover:text-white'
+                      ? 'text-[#0d0d0d] font-semibold underline decoration-[#ff5b00] underline-offset-4'
+                      : 'text-[#55534e] hover:text-[#0d0d0d]'
                   } ${isFa ? 'fa-text' : ''}`}
                 >
                   {isFa ? item.fa : item.en}
@@ -105,23 +102,32 @@ export default function Header() {
             })}
           </nav>
 
-          {/* Right Controls: Language Switch + Menu */}
-          <div className="flex items-center gap-3 shrink-0">
+          {/* Right Controls: Language Switch + Let's Talk + Mobile Menu */}
+          <div className="flex items-center gap-2.5 shrink-0">
             <button
               type="button"
               onClick={toggleLang}
               aria-label={isFa ? 'Switch to English' : 'تغییر زبان به فارسی'}
-              className="px-3 py-1.5 bg-white/15 hover:bg-white/25 text-white text-xs font-mono transition-colors cursor-pointer whitespace-nowrap"
+              className="px-3 py-1.5 border border-[#e2e0da] bg-white hover:border-[#0d0d0d] text-[#0d0d0d] text-xs font-mono transition-colors cursor-pointer whitespace-nowrap"
             >
-              {isFa ? 'EN' : 'فارسی'}
+              {isFa ? 'EN / فا' : 'EN / FA'}
             </button>
+
+            <Link
+              href="/#contact"
+              className={`hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#0d0d0d] hover:bg-[#ff5b00] text-white text-xs font-medium transition-colors whitespace-nowrap ${
+                isFa ? 'fa-text' : ''
+              }`}
+            >
+              <span>{isFa ? 'شروع همکاری' : "Let's Talk"}</span>
+            </Link>
 
             <button
               type="button"
               onClick={() => dialogRef.current?.showModal()}
               aria-haspopup="dialog"
               aria-label={isFa ? 'باز کردن منو' : 'Open menu'}
-              className="md:hidden inline-flex items-center justify-center w-10 h-10 text-white hover:bg-white/15 transition-colors cursor-pointer"
+              className="md:hidden inline-flex items-center justify-center w-10 h-10 text-[#0d0d0d] hover:bg-black/5 transition-colors cursor-pointer"
             >
               <Menu className="w-5 h-5" aria-hidden="true" />
             </button>

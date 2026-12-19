@@ -99,11 +99,44 @@ export function Brief({ email }) {
   }
 
   if (status === 'sent') {
-    return <p role="status">{f ? 'درخواست شما ارسال شد. ممنونم!' : 'Your inquiry was sent. Thank you!'}</p>
+    return (
+      <div role="status" className="p-5 bg-[#faf9f6] border border-[#e2e0da] space-y-3">
+        <div className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#ff5b00] text-white text-sm font-bold" aria-hidden="true">
+          ✓
+        </div>
+        <p className="text-sm font-semibold text-[#0d0d0d]">
+          {f ? 'درخواست شما ارسال شد. ممنونم!' : 'Your inquiry was sent. Thank you!'}
+        </p>
+        <p className="text-xs text-[#55534e] leading-relaxed">
+          {f ? 'ظرف کمتر از ۲۴ ساعت پاسخ می‌دهم.' : 'I’ll reply directly within 24 hours.'}
+        </p>
+        <button
+          type="button"
+          onClick={() => {
+            setData({})
+            setPage(0)
+            setStatus('')
+          }}
+          className="inline-flex items-center px-3.5 py-2 border border-[#0d0d0d] bg-white hover:bg-[#0d0d0d] hover:text-white text-[11px] font-mono uppercase tracking-wider text-[#0d0d0d] transition-colors cursor-pointer"
+        >
+          {f ? 'ارسال درخواست جدید' : 'Send another brief'}
+        </button>
+      </div>
+    )
   }
 
   return (
     <form className="brief" onSubmit={submit}>
+      <div className="grid grid-cols-4 gap-1.5" aria-hidden="true" style={{ display: 'grid', marginTop: 0 }}>
+        {[0, 1, 2, 3].map((step) => (
+          <span
+            key={step}
+            className={`h-1 transition-colors duration-200 ${
+              step <= page ? 'bg-[#ff5b00]' : 'bg-[#e2e0da]'
+            }`}
+          />
+        ))}
+      </div>
       <strong aria-live="polite">
         {(f ? ['پروژه', 'برنامه', 'اطلاعات تماس', 'مرور درخواست'] : ['Project', 'Timing & budget', 'Contact details', 'Review brief'])[page]} ·{' '}
         {page + 1}/4
