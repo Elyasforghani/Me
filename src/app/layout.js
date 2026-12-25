@@ -74,7 +74,8 @@ export default function RootLayout({ children }) {
                 image: 'https://elyasforghani.com/images/Elyas.webp',
                 sameAs: [
                   'https://github.com/Elyasforghani',
-                  'https://www.linkedin.com/in/elyas-forghani-b4746b263/',
+                  'https://www.linkedin.com/in/elyasforghanidev',
+                  'https://www.instagram.com/elyasforghani.dev/',
                 ],
               }),
             }}
