@@ -233,4 +233,12 @@ const atelier = {
   faShortDesc: 'پورتفولیوی دوزبانه با معرفی تعاملی خدمات و بررسی پروژه‌ها.',
   tech: ['Next.js', 'React', 'Framer Motion', 'SVG', 'Vazirmatn']
 }
-export const PROJECTS = [bayt, ALL_PROJECTS.find(p => p.slug === 'gpm-studio'), ALL_PROJECTS.find(p => p.slug === 'nextjs-usermanagement'), comingSoon, ...['parallax-portfolio','weather','hopechurch-tailwind'].map(slug => ALL_PROJECTS.find(p => p.slug === slug)), atelier].filter(Boolean)
+export const PROJECTS = [
+  bayt,
+  ALL_PROJECTS.find(p => p.slug === 'gpm-studio'),
+  comingSoon,
+  ...['hotelabbasi-tailwindproject', 'parallax-portfolio', 'hopechurch-tailwind'].map(slug =>
+    ALL_PROJECTS.find(p => p.slug === slug)
+  ),
+  atelier,
+].filter(Boolean)

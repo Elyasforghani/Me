@@ -16,7 +16,7 @@ const MOBILE_ORBIT_ITEMS = [
   { type: 'pill', label: 'E-Commerce', sub: 'GPM Studio' },
   { type: 'tile', src: '/images/projects/kazhro-hero.jpg', alt: 'Kazhro Travel Platform' },
   { type: 'tile', src: '/images/projects/bayt-hero-ar.jpg', alt: 'Bayt Mousavi Arabic Hero' },
-  { type: 'pill', label: 'Next.js 16', sub: 'Fast SSR' },
+  { type: 'pill', label: 'High Speed', sub: 'Custom Next.js' },
   { type: 'tile', src: '/images/projects/gpm-leon-ada.jpg', alt: 'GPM Leon & Ada Artwork' },
   { type: 'tile', src: '/images/projects/gpm-categories.jpg', alt: 'GPM Product Categories' },
   { type: 'tile', src: '/images/projects/hope-church-menu.jpg', alt: 'Hope City Church Menu' },
@@ -67,7 +67,7 @@ const CSS = `
 .oh .scene{left:0;top:0;width:1440px;height:900px;perspective:1980px;perspective-origin:907px 665px;pointer-events:none}
 .oh .world{position:absolute;inset:0;transform-style:preserve-3d}
 .oh .man{position:absolute;left:450px;top:372px;width:540px;height:540px;object-fit:contain;object-position:bottom center;max-width:none;transform:translateZ(0);filter:drop-shadow(0 28px 44px rgba(13,13,13,.16))}
-.oh .ringwrap{position:absolute;left:729px;top:608px;width:0;height:0;transform-style:preserve-3d}
+.oh .ringwrap{position:absolute;left:729px;top:658px;width:0;height:0;transform-style:preserve-3d}
 .oh .orb{position:absolute;left:0;top:0;transform-style:preserve-3d;transform:rotateX(15.7deg) rotateZ(-2.8deg)}
 .oh .spin,.oh .pnl{position:absolute;left:0;top:0;transform-style:preserve-3d}
 .oh .path{position:absolute;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(13,13,13,.14);clip-path:inset(0 0 50% 0)}
@@ -129,7 +129,7 @@ const CSS = `
 .oh .calm{left:1264px;top:742px;font-size:15.5px;line-height:20px;color:#55534e;letter-spacing:-.01em}
 
 /* motion */
-@keyframes oh-rise{from{opacity:0;translate:0 18px;filter:blur(10px)}to{opacity:1;translate:0 0;filter:blur(0)}}
+@keyframes oh-rise{from{opacity:.92;translate:0 10px}to{opacity:1;translate:0 0}}
 @keyframes oh-head{from{opacity:0;transform:translateY(48px) scale(.97)}to{opacity:1;transform:none}}
 @keyframes oh-popL{from{opacity:0;transform:rotate(-14deg) translate(-24px,16px) scale(.9)}to{opacity:1;transform:rotate(-5.5deg)}}
 @keyframes oh-popR{from{opacity:0;transform:rotate(16deg) translate(24px,16px) scale(.9)}to{opacity:1;transform:rotate(7deg)}}
@@ -144,11 +144,11 @@ const CSS = `
 @keyframes oh-ringin{from{transform:translateY(52px) scale(.75)}to{transform:none}}
 @keyframes oh-facein{from{opacity:0}to{opacity:1}}
 
-.oh .h1 .l1{animation:oh-rise .9s cubic-bezier(.2,.8,.2,1) .12s both}
-.oh .h1 .l2{animation:oh-rise .9s cubic-bezier(.2,.8,.2,1) .26s both}
-.oh .sub{animation:oh-rise .85s cubic-bezier(.2,.8,.2,1) .42s both}
-.oh .go{animation:oh-rise .8s cubic-bezier(.2,.8,.2,1) .56s both}
-.oh .watch{animation:oh-rise .8s cubic-bezier(.2,.8,.2,1) .64s both}
+.oh .h1 .l1{animation:oh-rise .55s cubic-bezier(.2,.8,.2,1) 0s both}
+.oh .h1 .l2{animation:oh-rise .55s cubic-bezier(.2,.8,.2,1) .06s both}
+.oh .sub{animation:oh-rise .55s cubic-bezier(.2,.8,.2,1) .12s both}
+.oh .go{animation:oh-rise .5s cubic-bezier(.2,.8,.2,1) .16s both}
+.oh .watch{animation:oh-rise .5s cubic-bezier(.2,.8,.2,1) .2s both}
 .oh .man{animation:oh-head 1.2s cubic-bezier(.2,.8,.2,1) .3s both}
 .oh .ringwrap{animation:oh-ringin 1.5s cubic-bezier(.2,.8,.2,1) .5s both}
 .oh .st,.oh .path{animation:oh-facein 1s ease .7s both}
@@ -172,22 +172,23 @@ const ICON_SVG =
   '<svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg>'
 
 // [angle, arc, y, height, kind, extra]
+// Positioned cleanly around torso/shoulders (y >= 8) so orbiting panels never cover the portrait's face
 const ORBIT_PANELS = [
-  [-18.1, 33.5, -34.3, 84.2, 'card', ['ic-o', 'E-Commerce', 'GPM Studio · Live', '/images/projects/gpm-latest.jpg']],
-  [-4.9, 29.2, 102, 74.5, 'card', ['ic-p', 'Full-Stack', 'PostgreSQL & Prisma']],
-  [47.3, 38.9, 43.6, 74.1, 'card', ['ic-g', 'Next.js 16', 'Fast SSR & App Router']],
-  [-41.5, 29.6, 86.4, 89.7, 'tile', '/images/projects/kazhro-hero.jpg'],
+  [-18.1, 33.5, 16, 84.2, 'card', ['ic-o', 'E-Commerce', 'GPM Studio · Live', '/images/projects/gpm-latest.jpg']],
+  [-4.9, 29.2, 118, 74.5, 'card', ['ic-p', 'Admin & Orders', 'Custom Dashboards']],
+  [47.3, 38.9, 54, 74.1, 'card', ['ic-g', 'High Speed', 'Custom Next.js Builds']],
+  [-41.5, 29.6, 98, 89.7, 'tile', '/images/projects/kazhro-hero.jpg'],
   [44.3, 29, 157.6, 75.6, 'tile', '/images/projects/gpm-admin-blurred.jpg'],
-  [-72, 24, 12, 80, 'tile', '/images/projects/gpm-magazine-admin.jpg'],
-  [-103.8, 24, -30, 92, 'card', ['ic-b', 'Bilingual', 'Native EN / FA RTL']],
-  [80, 24, 110, 78, 'tile', '/images/projects/bayt-map.jpg'],
-  [112.6, 24, -22, 84, 'tile', '/images/projects/bayt-hero-ar.jpg'],
-  [-105.2, 21, 90.9, 73, 'tile', '/images/projects/bayt-current.webp'],
-  [-127.3, 22, 72.5, 78, 'tile', '/images/projects/hope-church-menu.jpg'],
-  [115.5, 25, 120, 70, 'card', ['ic-k', 'AI & APIs', 'Smart workflows']],
-  [150, 22, -30, 92, 'card', ['ic-t', 'Motion', 'GSAP & Three.js']],
-  [178, 26, 70, 84, 'tile', '/images/projects/gpm-categories.jpg'],
-  [-150, 26, -25, 84, 'tile', '/images/projects/gpm-leon-ada.jpg'],
+  [-72, 24, 24, 80, 'tile', '/images/projects/gpm-magazine-admin.jpg'],
+  [-103.8, 24, 8, 92, 'card', ['ic-b', 'Bilingual', 'Native EN / FA RTL']],
+  [80, 24, 116, 78, 'tile', '/images/projects/bayt-map.jpg'],
+  [112.6, 24, 14, 84, 'tile', '/images/projects/bayt-hero-ar.jpg'],
+  [-105.2, 21, 98, 73, 'tile', '/images/projects/bayt-current.webp'],
+  [-127.3, 22, 82, 78, 'tile', '/images/projects/hope-church-menu.jpg'],
+  [115.5, 25, 124, 70, 'card', ['ic-k', 'AI & Automation', 'Smart Workflows']],
+  [150, 22, 10, 92, 'card', ['ic-t', 'Interactive UI', 'Bespoke Motion']],
+  [178, 26, 78, 84, 'tile', '/images/projects/gpm-categories.jpg'],
+  [-150, 26, 12, 84, 'tile', '/images/projects/gpm-leon-ada.jpg'],
   [-175, 22, 146, 74, 'tile', '/images/projects/bayt-auth.jpg'],
 ]
 
@@ -244,7 +245,7 @@ export default function OrbitHero({ ringSeconds = 46 }) {
 
     const path = document.createElement('div')
     path.className = 'path'
-    path.style.cssText = `width:${2 * (R + 3)}px;height:${2 * (R + 3)}px;left:${-(R + 3)}px;top:${-(R + 3)}px;transform:translateY(-52px) rotateX(90deg)`
+    path.style.cssText = `width:${2 * (R + 3)}px;height:${2 * (R + 3)}px;left:${-(R + 3)}px;top:${-(R + 3)}px;transform:translateY(-16px) rotateX(90deg)`
     spin.parentNode?.insertBefore(path, spin)
 
     const panels = ORBIT_PANELS.map((p) => {
@@ -571,12 +572,12 @@ export default function OrbitHero({ ringSeconds = 46 }) {
                 {isFa ? (
                   <>
                     پیاده‌سازی کامل با
-                    <br />Next.js و PostgreSQL.
+                    <br />سبد خرید و پنل زنده.
                   </>
                 ) : (
                   <>
-                    End-to-end Next.js
-                    <br />&amp; PostgreSQL builds.
+                    Custom storefronts,
+                    <br />checkout &amp; live admin.
                   </>
                 )}
               </p>
@@ -676,8 +677,8 @@ export default function OrbitHero({ ringSeconds = 46 }) {
               </>
             ) : (
               <>
-                Next.js, PostgreSQL
-                <br />&amp; interactive motion.
+                Custom code, fast speed
+                <br />&amp; conversion-focused UI.
               </>
             )}
           </p>

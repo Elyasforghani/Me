@@ -9,6 +9,7 @@ import { useGSAP } from '@gsap/react'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
+import { PROJECTS } from '../../data/projects'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -401,7 +402,9 @@ export default function SelectedWorkShowcase() {
           className="inline-flex items-center gap-1.5 text-sm font-medium text-[#0d0d0d] hover:text-[#ff5b00] transition-colors whitespace-nowrap self-start sm:self-end"
         >
           <span className={isFa ? 'fa-text' : ''}>
-            {isFa ? 'همهٔ پروژه‌ها (۰۸)' : 'View All Work (08)'}
+            {isFa
+              ? `همهٔ پروژه‌ها (${String(PROJECTS.length).padStart(2, '0').replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d])})`
+              : `View All Work (${String(PROJECTS.length).padStart(2, '0')})`}
           </span>
           <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
         </Link>
